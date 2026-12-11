@@ -2,106 +2,237 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HSK MULTISERVICES</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-    }
-    header {
-      background: #102b50;
-      color: white;
-      padding: 25px;
-      text-align: center;
-    }
-    nav {
-      background: #173e70;
-      padding: 15px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      margin: 12px;
-      text-decoration: none;
-    }
-    .hero {
-      text-align: center;
-      padding: 65px 20px;
-      background: white;
-    }
-    .hero h2 { color: #102b50; }
-    .products {
-      padding: 35px 20px;
-      text-align: center;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-      gap: 20px;
-      max-width: 1000px;
-      margin: auto;
-    }
-    .item {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-    }
-    .contact {
-      background: #102b50;
-      color: white;
-      padding: 35px;
-      text-align: center;
-    }
-    .contact a { color: white; }
-    footer {
-      text-align: center;
-      padding: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK MULTISERVICES | Votre satisfaction, notre priorité</title>
+<meta name="description" content="HSK MULTISERVICES : vêtements, téléphones, accessoires et électronique à Conakry, Guinée.">
+<style>
+:root {
+  --navy:#102544;
+  --blue:#183c68;
+  --gold:#d7ad55;
+  --light:#f5f7fa;
+  --white:#fff;
+}
+* {box-sizing:border-box;scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#263247;
+  background:var(--light);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.logo {font-size:23px;font-weight:bold;color:var(--gold)}
+nav a {
+  color:white;text-decoration:none;
+  margin:8px;font-size:14px;
+}
+nav a:hover {color:var(--gold)}
+.hero {
+  background:linear-gradient(120deg,#102544,#245080);
+  color:white;text-align:center;
+  padding:85px 20px;
+}
+.hero h1 {font-size:42px;margin:10px}
+.hero p {font-size:18px;line-height:1.7}
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#102544;
+  padding:14px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:12px 5px;
+}
+.btn:hover {background:white}
+section {padding:55px 7%}
+.section-title {
+  text-align:center;
+  color:var(--navy);
+  font-size:29px;
+  margin-bottom:35px;
+}
+.about {
+  background:white;text-align:center;
+  line-height:1.8;
+}
+.categories,.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+.category,.product {
+  background:white;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 3px 15px #0000000d;
+}
+.category .emoji {font-size:42px}
+.category h3,.product h3 {color:var(--navy)}
+.product .photo {
+  font-size:65px;
+  background:#edf1f7;
+  padding:25px;
+  border-radius:9px;
+}
+.product p {color:#68758a}
+.product a {
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:11px 18px;
+  text-decoration:none;
+  border-radius:6px;
+  margin-top:10px;
+}
+.contact {
+  background:var(--navy);
+  color:white;text-align:center;
+}
+.contact h2 {color:var(--gold)}
+.contact p {line-height:1.8}
+.contact a {color:var(--gold)}
+footer {
+  background:#09182d;
+  color:white;
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+}
+.whatsapp {
+  position:fixed;
+  bottom:20px;right:20px;
+  background:#20c767;color:white;
+  padding:15px 19px;
+  border-radius:35px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 3px 12px #0003;
+  z-index:10;
+}
+@media(max-width:600px) {
+  header {justify-content:center;gap:12px}
+  nav {text-align:center}
+  nav a {display:inline-block;margin:7px}
+  .hero h1 {font-size:30px}
+  section {padding:40px 5%}
+}
+</style>
 </head>
 <body>
 
 <header>
-  <h1>HSK MULTISERVICES</h1>
-  <p>Votre satisfaction, notre priorité</p>
+  <div class="logo">HSK MULTISERVICES</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#categories">Catégories</a>
+    <a href="#produits">Produits</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#accueil">Accueil</a>
-  <a href="#services">Nos services</a>
-  <a href="#contact">Contact</a>
-</nav>
+<div class="hero" id="accueil">
+  <h1>Bienvenue chez HSK MULTISERVICES</h1>
+  <p>La qualité, le choix et le service au cœur de nos priorités.</p>
+  <p>Vêtements • Téléphones • Accessoires • Électronique</p>
+  <a class="btn" href="#produits">Découvrir nos produits</a>
+  <a class="btn" href="https://wa.me/224627442147">Nous contacter</a>
+</div>
 
-<section class="hero" id="accueil">
-  <h2>Bienvenue chez HSK MULTISERVICES</h2>
-  <p>Vêtements, téléphones, accessoires et produits électroniques.</p>
-  <p>Nous sommes à votre service en Guinée.</p>
+<section class="about" id="apropos">
+  <h2 class="section-title">À propos de nous</h2>
+  <p>
+    HSK MULTISERVICES est une entreprise multiservices
+    proposant des vêtements, téléphones, accessoires
+    et produits électroniques.
+  </p>
+  <p>
+    Notre objectif est de proposer un service de qualité
+    et de satisfaire nos clients en Guinée.
+  </p>
 </section>
 
-<section class="products" id="services">
-  <h2>Nos produits et services</h2>
-  <div class="grid">
-    <div class="item">👕<h3>Vêtements</h3></div>
-    <div class="item">📱<h3>Téléphones</h3></div>
-    <div class="item">🎧<h3>Accessoires</h3></div>
-    <div class="item">💻<h3>Électronique</h3></div>
+<section id="categories">
+  <h2 class="section-title">Nos catégories</h2>
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">👕</div>
+      <h3>Vêtements</h3>
+      <p>Mode et habillement.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">📱</div>
+      <h3>Téléphones</h3>
+      <p>Smartphones et téléphones.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">🎧</div>
+      <h3>Accessoires</h3>
+      <p>Accessoires pour vos appareils.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">💻</div>
+      <h3>Électronique</h3>
+      <p>Produits et équipements électroniques.</p>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <h2 class="section-title">Nos produits</h2>
+  <div class="products">
+    <div class="product">
+      <div class="photo">👔</div>
+      <h3>Vêtements</h3>
+      <p>Découvrez nos articles de mode.</p>
+      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20v%C3%AAtements.">Commander</a>
+    </div>
+    <div class="product">
+      <div class="photo">📱</div>
+      <h3>Téléphones</h3>
+      <p>Découvrez notre sélection de téléphones.</p>
+      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20t%C3%A9l%C3%A9phones.">Commander</a>
+    </div>
+    <div class="product">
+      <div class="photo">🎧</div>
+      <h3>Accessoires</h3>
+      <p>Des accessoires pour votre quotidien.</p>
+      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20accessoires.">Commander</a>
+    </div>
+    <div class="product">
+      <div class="photo">💻</div>
+      <h3>Électronique</h3>
+      <p>Découvrez nos équipements électroniques.</p>
+      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20produits%20%C3%A9lectroniques.">Commander</a>
+    </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <h2>Contactez-nous</h2>
-  <p>Téléphone : +224 627 44 21 47</p>
-  <p>Adresse : Sangoyah Pharmacie, Conakry, Guinée</p>
-  <a href="https://wa.me/224627442147">Nous contacter sur WhatsApp</a>
+  <h2>Contactez HSK MULTISERVICES</h2>
+  <p>📍 Sangoyah Pharmacie, Conakry, Guinée</p>
+  <p>📞 +224 627 44 21 47</p>
+  <p>💬 WhatsApp : <a href="https://wa.me/224627442147">Écrivez-nous</a></p>
+  <a class="btn" href="https://wa.me/224627442147">Passer une commande</a>
 </section>
-  
+
 <footer>
-  © 2026 HSK MULTISERVICES. Tous droits réservés.
+  <p>© 2026 HSK MULTISERVICES. Tous droits réservés.</p>
+  <p>Conakry – Guinée</p>
 </footer>
+
+<a class="whatsapp" href="https://wa.me/224627442147">WhatsApp</a>
 
 </body>
 </html>
