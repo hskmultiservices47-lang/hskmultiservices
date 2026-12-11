@@ -4,235 +4,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HSK MULTISERVICES | Votre satisfaction, notre priorité</title>
-<meta name="description" content="HSK MULTISERVICES : vêtements, téléphones, accessoires et électronique à Conakry, Guinée.">
+<meta name="description" content="HSK MULTISERVICES - Commerce, électronique, import-export et coopération commerciale entre la Chine et la Guinée.">
+<title>HSK MULTISERVICES | China - Guinea</title>
+
 <style>
 :root {
-  --navy:#102544;
-  --blue:#183c68;
-  --gold:#d7ad55;
-  --light:#f5f7fa;
-  --white:#fff;
+  --blue: #123b63;
+  --light: #f4f8fc;
+  --accent: #1685d4;
+  --dark: #142438;
 }
-* {box-sizing:border-box;scroll-behavior:smooth}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#263247;
-  background:var(--light);
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  line-height: 1.6;
+  background: white;
 }
+
 header {
-  background:var(--navy);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 15px #00000010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.logo {font-size:23px;font-weight:bold;color:var(--gold)}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  align-items: center;
+}
+
 nav a {
-  color:white;text-decoration:none;
-  margin:8px;font-size:14px;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
 }
-nav a:hover {color:var(--gold)}
+
+nav a:hover { color: var(--accent); }
+
+select {
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: white;
+}
+
 .hero {
-  background:linear-gradient(120deg,#102544,#245080);
-  color:white;text-align:center;
-  padding:85px 20px;
+  background: linear-gradient(120deg, #102e4e, #167bbd);
+  color: white;
+  padding: 100px 8%;
+  text-align: center;
 }
-.hero h1 {font-size:42px;margin:10px}
-.hero p {font-size:18px;line-height:1.7}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 700px;
+  margin: auto;
+  color: #e4edf8;
+}
+
 .btn {
-  display:inline-block;
-  background:var(--gold);
-  color:#102544;
-  padding:14px 25px;
-  border-radius:7px;
-  text-decoration:none;
-  font-weight:bold;
-  margin:12px 5px;
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 25px;
+  border-radius: 8px;
+  background: #1685d4;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
 }
-.btn:hover {background:white}
-section {padding:55px 7%}
+
+.btn:hover { background: #0867aa; }
+
+section { padding: 75px 8%; }
+
 .section-title {
-  text-align:center;
-  color:var(--navy);
-  font-size:29px;
-  margin-bottom:35px;
+  text-align: center;
+  color: var(--blue);
+  font-size: 32px;
+  margin-bottom: 35px;
 }
-.about {
-  background:white;text-align:center;
-  line-height:1.8;
+
+.intro {
+  max-width: 850px;
+  text-align: center;
+  margin: auto;
+  color: #596779;
 }
-.categories,.products {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:20px;
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
 }
-.category,.product {
-  background:white;
-  border-radius:12px;
-  padding:25px;
-  text-align:center;
-  box-shadow:0 3px 15px #0000000d;
+
+.card {
+  padding: 28px;
+  background: white;
+  border: 1px solid #e6edf4;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #123b630d;
+  transition: .3s;
 }
-.category .emoji {font-size:42px}
-.category h3,.product h3 {color:var(--navy)}
-.product .photo {
-  font-size:65px;
-  background:#edf1f7;
-  padding:25px;
-  border-radius:9px;
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #123b6320;
 }
-.product p {color:#68758a}
-.product a {
-  display:inline-block;
-  background:var(--navy);
-  color:white;
-  padding:11px 18px;
-  text-decoration:none;
-  border-radius:6px;
-  margin-top:10px;
+
+.card .emoji { font-size: 38px; }
+
+.card h3 {
+  color: var(--blue);
+  margin: 12px 0;
 }
+
+.light { background: var(--light); }
+
+.cooperation {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+}
+
+.cooperation h2 { font-size: 32px; margin-bottom: 20px; }
+
+.cooperation p {
+  max-width: 750px;
+  margin: auto;
+  color: #e2eaf3;
+}
+
 .contact {
-  background:var(--navy);
-  color:white;text-align:center;
+  background: var(--light);
+  text-align: center;
 }
-.contact h2 {color:var(--gold)}
-.contact p {line-height:1.8}
-.contact a {color:var(--gold)}
+
+.contact p { margin: 10px 0; }
+
 footer {
-  background:#09182d;
-  color:white;
-  text-align:center;
-  padding:20px;
-  font-size:13px;
+  padding: 28px;
+  text-align: center;
+  color: white;
+  background: #10243a;
 }
+
 .whatsapp {
-  position:fixed;
-  bottom:20px;right:20px;
-  background:#20c767;color:white;
-  padding:15px 19px;
-  border-radius:35px;
-  text-decoration:none;
-  font-weight:bold;
-  box-shadow:0 3px 12px #0003;
-  z-index:10;
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #20b95b;
+  color: white;
+  padding: 14px 19px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #0003;
+  z-index: 20;
 }
-@media(max-width:600px) {
-  header {justify-content:center;gap:12px}
-  nav {text-align:center}
-  nav a {display:inline-block;margin:7px}
-  .hero h1 {font-size:30px}
-  section {padding:40px 5%}
+
+@media(max-width:700px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 12px; }
+  .hero { padding: 75px 6%; }
+  section { padding: 55px 6%; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">HSK MULTISERVICES</div>
+
   <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#categories">Catégories</a>
-    <a href="#produits">Produits</a>
-    <a href="#contact">Contact</a>
+    <a href="#home" data-fr="Accueil" data-en="Home" data-zh="首页">Accueil</a>
+    <a href="#about" data-fr="À propos" data-en="About" data-zh="关于我们">À propos</a>
+    <a href="#services" data-fr="Services" data-en="Services" data-zh="服务">Services</a>
+    <a href="#cooperation" data-fr="Partenariat" data-en="Partnership" data-zh="合作">Partenariat</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact" data-zh="联系我们">Contact</a>
+
+    <select id="language" aria-label="Choose language">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="zh">🇨🇳 中文</option>
+    </select>
   </nav>
 </header>
 
-<div class="hero" id="accueil">
-  <h1>Bienvenue chez HSK MULTISERVICES</h1>
-  <p>La qualité, le choix et le service au cœur de nos priorités.</p>
-  <p>Vêtements • Téléphones • Accessoires • Électronique</p>
-  <a class="btn" href="#produits">Découvrir nos produits</a>
-  <a class="btn" href="https://wa.me/224627442147">Nous contacter</a>
-</div>
+<main>
 
-<section class="about" id="apropos">
-  <h2 class="section-title">À propos de nous</h2>
-  <p>
-    HSK MULTISERVICES est une entreprise multiservices
-    proposant des vêtements, téléphones, accessoires
-    et produits électroniques.
+<section class="hero" id="home">
+  <h1 data-fr="Bienvenue chez HSK MULTISERVICES"
+      data-en="Welcome to HSK MULTISERVICES"
+      data-zh="欢迎来到 HSK MULTISERVICES">
+    Bienvenue chez HSK MULTISERVICES
+  </h1>
+
+  <p data-fr="Votre partenaire commercial entre la Guinée et la Chine. Commerce, technologie, import-export et coopération internationale."
+     data-en="Your business partner between Guinea and China. Trade, technology, import-export and international cooperation."
+     data-zh="您在几内亚与中国之间的商业合作伙伴。贸易、科技、进出口及国际合作。">
+    Votre partenaire commercial entre la Guinée et la Chine.
   </p>
-  <p>
-    Notre objectif est de proposer un service de qualité
-    et de satisfaire nos clients en Guinée.
+
+  <a href="#services" class="btn"
+     data-fr="Découvrir nos services"
+     data-en="Discover our services"
+     data-zh="了解我们的服务">Découvrir nos services</a>
+</section>
+
+<section id="about">
+  <h2 class="section-title"
+      data-fr="À propos de notre entreprise"
+      data-en="About our company"
+      data-zh="关于我们">À propos de notre entreprise</h2>
+
+  <p class="intro"
+     data-fr="HSK MULTISERVICES est une entreprise multiservices basée à Conakry, en Guinée. Notre ambition est de développer les échanges commerciaux et les partenariats entre les entreprises chinoises et guinéennes."
+     data-en="HSK MULTISERVICES is a multiservice business based in Conakry, Guinea. Our ambition is to develop trade and partnerships between Chinese and Guinean companies."
+     data-zh="HSK MULTISERVICES 是一家位于几内亚科纳克里的多元化企业。我们的目标是促进中国与几内亚企业之间的贸易和合作。">
+    HSK MULTISERVICES est une entreprise multiservices basée à Conakry, en Guinée. Notre ambition est de développer les échanges commerciaux et les partenariats entre les entreprises chinoises et guinéennes.
   </p>
 </section>
 
-<section id="categories">
-  <h2 class="section-title">Nos catégories</h2>
-  <div class="categories">
-    <div class="category">
+<section class="light" id="services">
+  <h2 class="section-title"
+      data-fr="Nos activités"
+      data-en="Our activities"
+      data-zh="我们的业务">Nos activités</h2>
+
+  <div class="cards">
+
+    <article class="card">
       <div class="emoji">👕</div>
-      <h3>Vêtements</h3>
-      <p>Mode et habillement.</p>
-    </div>
-    <div class="category">
+      <h3 data-fr="Vêtements et mode"
+          data-en="Clothing and fashion"
+          data-zh="服装与时尚">Vêtements et mode</h3>
+      <p data-fr="Vêtements, chaussures, sacs et accessoires."
+         data-en="Clothing, shoes, bags and accessories."
+         data-zh="服装、鞋子、箱包及配饰。">Vêtements, chaussures, sacs et accessoires.</p>
+    </article>
+
+    <article class="card">
       <div class="emoji">📱</div>
-      <h3>Téléphones</h3>
-      <p>Smartphones et téléphones.</p>
-    </div>
-    <div class="category">
-      <div class="emoji">🎧</div>
-      <h3>Accessoires</h3>
-      <p>Accessoires pour vos appareils.</p>
-    </div>
-    <div class="category">
-      <div class="emoji">💻</div>
-      <h3>Électronique</h3>
-      <p>Produits et équipements électroniques.</p>
-    </div>
+      <h3 data-fr="Téléphones et électronique"
+          data-en="Phones and electronics"
+          data-zh="手机与电子产品">Téléphones et électronique</h3>
+      <p data-fr="Téléphones, ordinateurs et accessoires électroniques."
+         data-en="Phones, computers and electronic accessories."
+         data-zh="手机、电脑及电子配件。">Téléphones, ordinateurs et accessoires électroniques.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌍</div>
+      <h3 data-fr="Import-export"
+          data-en="Import and export"
+          data-zh="进出口贸易">Import-export</h3>
+      <p data-fr="Approvisionnement et échanges commerciaux entre la Chine et la Guinée."
+         data-en="Sourcing and trade between China and Guinea."
+         data-zh="促进中国与几内亚之间的采购和贸易。">Approvisionnement et échanges commerciaux entre la Chine et la Guinée.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🤝</div>
+      <h3 data-fr="Partenariats commerciaux"
+          data-en="Business partnerships"
+          data-zh="商业合作">Partenariats commerciaux</h3>
+      <p data-fr="Mise en relation des entreprises et recherche de partenaires."
+         data-en="Business networking and partner sourcing."
+         data-zh="企业对接及合作伙伴寻找。">Mise en relation des entreprises et recherche de partenaires.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🏗️</div>
+      <h3 data-fr="Projets et investissements"
+          data-en="Projects and investments"
+          data-zh="项目与投资">Projets et investissements</h3>
+      <p data-fr="Facilitation des relations d'affaires et des opportunités de projets."
+         data-en="Facilitating business relationships and project opportunities."
+         data-zh="促进商业关系及项目合作机会。">Facilitation des relations d'affaires et des opportunités de projets.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🚢</div>
+      <h3 data-fr="Logistique"
+          data-en="Logistics"
+          data-zh="物流">Logistique</h3>
+      <p data-fr="Coordination des besoins d'approvisionnement et de transport."
+         data-en="Coordination of sourcing and transportation needs."
+         data-zh="协调采购及运输需求。">Coordination des besoins d'approvisionnement et de transport.</p>
+    </article>
+
   </div>
 </section>
 
-<section id="produits">
-  <h2 class="section-title">Nos produits</h2>
-  <div class="products">
-    <div class="product">
-      <div class="photo">👔</div>
-      <h3>Vêtements</h3>
-      <p>Découvrez nos articles de mode.</p>
-      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20v%C3%AAtements.">Commander</a>
-    </div>
-    <div class="product">
-      <div class="photo">📱</div>
-      <h3>Téléphones</h3>
-      <p>Découvrez notre sélection de téléphones.</p>
-      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20t%C3%A9l%C3%A9phones.">Commander</a>
-    </div>
-    <div class="product">
-      <div class="photo">🎧</div>
-      <h3>Accessoires</h3>
-      <p>Des accessoires pour votre quotidien.</p>
-      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20accessoires.">Commander</a>
-    </div>
-    <div class="product">
-      <div class="photo">💻</div>
-      <h3>Électronique</h3>
-      <p>Découvrez nos équipements électroniques.</p>
-      <a href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20des%20informations%20sur%20vos%20produits%20%C3%A9lectroniques.">Commander</a>
-    </div>
-  </div>
+<section class="cooperation" id="cooperation">
+  <h2 data-fr="Coopération Chine – Guinée"
+      data-en="China – Guinea Cooperation"
+      data-zh="中几合作">Coopération Chine – Guinée</h2>
+
+  <p data-fr="Nous souhaitons construire des relations durables avec les fabricants, fournisseurs, investisseurs et entreprises chinoises intéressés par le marché guinéen."
+     data-en="We aim to build lasting relationships with Chinese manufacturers, suppliers, investors and companies interested in the Guinean market."
+     data-zh="我们希望与有意进入几内亚市场的中国制造商、供应商、投资者及企业建立长期合作关系。">
+    Nous souhaitons construire des relations durables avec les fabricants, fournisseurs, investisseurs et entreprises chinoises intéressés par le marché guinéen.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/224627442147?text=Bonjour%20HSK%20MULTISERVICES%2C%20je%20souhaite%20discuter%20d'un%20partenariat."
+     target="_blank"
+     rel="noopener"
+     data-fr="Proposer un partenariat"
+     data-en="Propose a partnership"
+     data-zh="提出合作意向">Proposer un partenariat</a>
 </section>
 
 <section class="contact" id="contact">
-  <h2>Contactez HSK MULTISERVICES</h2>
+  <h2 class="section-title"
+      data-fr="Contactez-nous"
+      data-en="Contact us"
+      data-zh="联系我们">Contactez-nous</h2>
+
+  <p><strong>HSK MULTISERVICES</strong></p>
+
   <p>📍 Sangoyah Pharmacie, Conakry, Guinée</p>
+
   <p>📞 +224 627 44 21 47</p>
-  <p>💬 WhatsApp : <a href="https://wa.me/224627442147">Écrivez-nous</a></p>
-  <a class="btn" href="https://wa.me/224627442147">Passer une commande</a>
+
+  <a class="btn"
+     href="https://wa.me/224627442147"
+     target="_blank"
+     rel="noopener">WhatsApp</a>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 HSK MULTISERVICES. Tous droits réservés.</p>
-  <p>Conakry – Guinée</p>
+  <p>© <span id="year"></span> HSK MULTISERVICES. All rights reserved.</p>
+  <p>Guinea 🇬🇳 | China 🇨🇳</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/224627442147">WhatsApp</a>
+<a class="whatsapp"
+   href="https://wa.me/224627442147"
+   target="_blank"
+   rel="noopener">WhatsApp</a>
+
+<script>
+const languageSelector = document.getElementById("language");
+
+languageSelector.addEventListener("change", function() {
+  const lang = this.value;
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-" + lang + "]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + lang);
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
