@@ -209,6 +209,7 @@ footer {
     <a href="#services" data-fr="Services" data-en="Services" data-zh="服务">Services</a>
     <a href="#cooperation" data-fr="Partenariat" data-en="Partnership" data-zh="合作">Partenariat</a>
     <a href="#contact" data-fr="Contact" data-en="Contact" data-zh="联系我们">Contact</a>
+    <a href="#boutique">Boutique</a>
 
     <select id="language" aria-label="Choose language">
       <option value="fr">🇫🇷 Français</option>
@@ -324,6 +325,17 @@ footer {
   </div>
 </section>
 
+  
+<section class="light" id="boutique">
+  <h2 class="section-title">Notre boutique</h2>
+  <p class="intro">Découvrez nos produits et commandez directement sur WhatsApp.</p>
+
+  <div id="products-list" class="cards">
+    <p>Chargement des produits...</p>
+  </div>
+</section>
+
+
 <section class="cooperation" id="cooperation">
   <h2 data-fr="Coopération Chine – Guinée"
       data-en="China – Guinea Cooperation"
@@ -389,6 +401,125 @@ languageSelector.addEventListener("change", function() {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAB8WEjaciZ9efDtQIreo1JY38P2aXuQGQ",
+  authDomain: "hsk-multiservices.firebaseapp.com",
+  projectId: "hsk-multiservices",
+  storageBucket: "hsk-multiservices.firebasestorage.app",
+  messagingSenderId: "480812002063",
+  appId: "1:480812002063:web:1fe5d50faf1fd82dd6ec7a",
+  measurementId: "G-TG4E6CKR47"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const productsList = document.getElementById("products-list");
+
+async function afficherProduits() {
+  productsList.innerHTML = "<p>Chargement des produits...</p>";
+
+  try {
+    const snapshot = await getDocs(collection(db, "produits"));
+
+    productsList.innerHTML = "";
+
+    if (snapshot.empty) {
+      productsList.innerHTML = "<p>Aucun produit disponible.</p>";
+      return;
+    }
+
+    snapshot.forEach((document) => {
+      const produit = document.data();
+
+      if (produit.disponible === false) return;
+
+      const nom = produit.nom || "Produit";
+      const prix = Number(produit.prix) || 0;
+      const description = produit.description || "";
+      const categorie = produit.categorie || "";
+
+      const message = `Bonjour HSK MULTISERVICES, je souhaite commander : ${nom}, prix : ${prix.toLocaleString("fr-FR")} GNF.`;
+
+      const carte = document.createElement("article");
+      carte.className = "card";
+
+      const titre = document.createElement("h3");
+      titre.textContent = nom;
+
+      const category = document.createElement("p");
+      category.textContent = categorie;
+
+      const details = document.createElement("p");
+      details.textContent = description;
+
+      const prixElement = document.createElement("h3");
+      prixElement.textContent =
+        prix.toLocaleString("fr-FR") + " GNF";
+
+      const commande = document.createElement("a");
+      commande.className = "btn";
+      commande.textContent = "Commander sur WhatsApp";
+      commande.href =
+        "https://wa.me/224627442147?text=" +
+        encodeURIComponent(message);
+      commande.target = "_blank";
+      commande.rel = "noopener";
+
+      carte.append(titre, category, details, prixElement, commande);
+
+      productsList.appendChild(carte);
+    });
+
+    if (!productsList.children.length) {
+      productsList.innerHTML = "<p>Aucun produit disponible.</p>";
+    }
+
+  } catch (error) {
+    console.error("Erreur Firebase :", error);
+    productsList.innerHTML =
+      "<p>Impossible de charger les produits. Vérifiez les règles Firestore.</p>";
+  }
+}
+
+afficherProduits();
+</script>
+```
+
+## Étape 3 — Enregistrer sur GitHub
+
+1. Clique sur **Commit changes**.
+2. Confirme l'enregistrement.
+3. Attends la mise à jour de GitHub Pages.
+4. Ouvre ton site et actualise la page.
+
+<box border radius="lg" padding={3} gap={2}>
+  **Voici le résultat attendu :**
+  <box background="surface-secondary" radius="md" padding={3} gap={2}>
+    <title size="xl" color="default">Notre boutique</title>
+    <badge color="success">Disponible</badge>
+    <title size="lg">Samsung Galaxy A15</title>
+    Smartphone Samsung Galaxy A15
+    <title size="xl" color="success" tabularNums>1 500 000 GNF</title>
+    <box background="#20b95b" radius="md" padding={2}>
+      <text color="#FFFFFF" weight="semibold" textAlign="center">Commander sur WhatsApp</text>
+    </box>
+  </box>
+  <caption>Exemple du rendu attendu sur ton site.</caption>
+</box>
+
+**On avance étape par étape :** commence par ajouter la section Boutique dans ton fichier `index.html`. Dis-moi quand c'est fait, et nous vérifierons ensemble avant de publier.
+
 
 </body>
 </html>
