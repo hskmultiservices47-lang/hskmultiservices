@@ -723,20 +723,7 @@ logoutButton.addEventListener("click", async () => {
   await signOut(auth);
   adminMessage.textContent = "Déconnexion réussie.";
 });
-
-onAuthStateChanged(auth, utilisateur => {
-  const estAdmin = utilisateur && utilisateur.email === adminEmail;
-
-  loginButton.hidden = !!estAdmin;
-  logoutButton.hidden = !estAdmin;
-
-  document.getElementById("admin-email").hidden = !!estAdmin;
-document.getElementById("admin-password").hidden = !!estAdmin;
-
-if (estAdmin) {
-  afficherProduitsAdmin();
-}
-
+  
 // Afficher le panneau uniquement pour l'administrateur
 // Vérifier la connexion administrateur
 onAuthStateChanged(auth, utilisateur => {
