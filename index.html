@@ -434,10 +434,87 @@ const db = getFirestore(app);
 // Numéro WhatsApp de HSK MULTISERVICES
 const whatsapp = "224627442147";
 
+
+// Produits et panier
+let produitsDisponibles = [];
+let panier = [];
+
+const normaliser = texte =>
+  String(texte || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+function afficherPanier() {
+  let zone = document.getElementById("cart-container");
+
+  if (!zone) {
+    zone = document.createElement("div");
+    zone.id = "cart-container";
+    document.getElementById("products-list")
+      .before(zone);
+  }
+
+  zone.replaceChildren();
+
+  const titre = document.createElement("h3");
+  titre.textContent = "🛒 Mon panier (" + panier.reduce((s, p) => s + p.quantite, 0) + ")";
+  zone.appendChild(titre);
+
+  let total = 0;
+
+  panier.forEach((item, index) => {
+    total += item.prixNumerique * item.quantite;
+
+    const ligne = document.createElement("p");
+    ligne.textContent =
+      item.nom + " × " + item.quantite +
+      " — " + (item.prixNumerique * item.quantite).toLocaleString("fr-FR") + " GNF ";
+
+    const retirer = document.createElement("button");
+    retirer.textContent = "Retirer";
+    retirer.onclick = () => {
+      panier.splice(index, 1);
+      afficherPanier();
+    };
+
+    ligne.appendChild(retirer);
+    zone.appendChild(ligne);
+  });
+
+  const montant = document.createElement("p");
+  montant.textContent =
+    "Total : " + total.toLocaleString("fr-FR") + " GNF";
+  zone.appendChild(montant);
+
+  const commander = document.createElement("button");
+  commander.textContent = "Valider ma commande sur WhatsApp";
+  commander.disabled = panier.length === 0;
+
+  commander.onclick = () => {
+    const details = panier.map(p =>
+      p.nom + " × " + p.quantite
+    ).join("\n");
+
+    const message =
+      "Bonjour HSK MULTISERVICES !\n\n" +
+      "Je souhaite commander :\n" + details +
+      "\n\nTotal : " + total.toLocaleString("fr-FR") +
+      " GNF\n\nMerci !";
+
+    window.open(
+      "https://wa.me/" + whatsapp +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  };
+
+  zone.appendChild(commander);
+}
+
 // Affichage des produits
 async function afficherProduits() {
   const liste = document.getElementById("products-list");
-
   if (!liste) return;
 
   liste.textContent = "Chargement des produits...";
@@ -445,83 +522,129 @@ async function afficherProduits() {
   try {
     const resultat = await getDocs(collection(db, "produits"));
 
-    liste.replaceChildren();
+    produitsDisponibles = resultat.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
 
-    if (resultat.empty) {
+    if (produitsDisponibles.length === 0) {
       liste.textContent = "Aucun produit disponible.";
       return;
     }
 
-    resultat.forEach((doc) => {
-      const produit = doc.data();
+    const recherche = document.getElementById("search-product");
+    const filtre = document.getElementById("filter-category");
 
-      const nom = produit.nom || produit.name || produit.titre || "Produit";
-      const prix = produit.prix ?? produit.price ?? "";
-      const description = produit.description || "";
-      const image = produit.image || produit.photo || "";
-      const categorie = produit.categorie || produit.category || "";
+    function afficherListe() {
+      liste.replaceChildren();
 
-      const carte = document.createElement("div");
-      carte.className = "product-card";
+      const mot = normaliser(recherche?.value || "");
+      const categorieChoisie = normaliser(filtre?.value || "all");
 
-      if (image) {
-        const photo = document.createElement("img");
-        photo.src = image;
-        photo.alt = nom;
-        photo.loading = "lazy";
-        photo.style.width = "100%";
-        photo.style.height = "220px";
-        photo.style.objectFit = "contain";
-        photo.onerror = () => {
-          photo.style.display = "none";
-        };
-        carte.appendChild(photo);
+      const produitsFiltres = produitsDisponibles.filter(p => {
+        const nom = p.nom || p.name || p.titre || "Produit";
+        const categorie = p.categorie || p.category || "";
+
+        return normaliser(nom).includes(mot) &&
+          (categorieChoisie === "all" ||
+           normaliser(categorie) === categorieChoisie);
+      });
+
+      if (produitsFiltres.length === 0) {
+        liste.textContent = "Aucun produit trouvé.";
+        return;
       }
 
-      const titre = document.createElement("h3");
-      titre.textContent = nom;
-      carte.appendChild(titre);
+      produitsFiltres.forEach(produit => {
+        const nom = produit.nom || produit.name || produit.titre || "Produit";
+        const prix = produit.prix ?? produit.price ?? "";
+        const description = produit.description || "";
+        const image = produit.image || produit.photo || "";
+        const categorie = produit.categorie || produit.category || "";
 
-      if (categorie) {
+        const prixNumerique = Number(
+          String(prix).replace(/[^\d]/g, "")
+        ) || 0;
+
+        const carte = document.createElement("div");
+        carte.className = "product-card";
+
+        if (image) {
+          const photo = document.createElement("img");
+          photo.src = image;
+          photo.alt = nom;
+          photo.loading = "lazy";
+          photo.style.width = "100%";
+          photo.style.height = "220px";
+          photo.style.objectFit = "contain";
+          photo.onerror = () => photo.style.display = "none";
+          carte.appendChild(photo);
+        }
+
+        const titre = document.createElement("h3");
+        titre.textContent = nom;
+        carte.appendChild(titre);
+
         const cat = document.createElement("p");
         cat.textContent = categorie;
         carte.appendChild(cat);
-      }
 
-      if (description) {
         const desc = document.createElement("p");
         desc.textContent = description;
         carte.appendChild(desc);
-      }
 
-      const tarif = document.createElement("p");
-      tarif.textContent = prix !== "" ? "Prix : " + prix + " GNF" : "Prix sur demande";
-      carte.appendChild(tarif);
+        const tarif = document.createElement("p");
+        tarif.textContent = prix !== ""
+          ? "Prix : " + prix + " GNF"
+          : "Prix sur demande";
+        carte.appendChild(tarif);
 
-      const bouton = document.createElement("a");
-      bouton.textContent = "Commander sur WhatsApp";
-      bouton.href = "https://wa.me/" + whatsapp +
-        "?text=" + encodeURIComponent("Bonjour HSK MULTISERVICES, je souhaite commander : " + nom);
-      bouton.target = "_blank";
-      bouton.rel = "noopener noreferrer";
-      bouton.style.display = "inline-block";
-      bouton.style.padding = "12px";
-      bouton.style.background = "#25D366";
-      bouton.style.color = "white";
-      bouton.style.textDecoration = "none";
-      bouton.style.borderRadius = "8px";
+        const bouton = document.createElement("button");
+        bouton.textContent = "Ajouter au panier";
 
-      carte.appendChild(bouton);
-      liste.appendChild(carte);
-    });
+        bouton.onclick = () => {
+          const existant = panier.find(p => p.id === produit.id);
+
+          if (existant) {
+            existant.quantite++;
+          } else {
+            panier.push({
+              id: produit.id,
+              nom,
+              prixNumerique,
+              quantite: 1
+            });
+          }
+
+          afficherPanier();
+        };
+
+        carte.appendChild(bouton);
+        liste.appendChild(carte);
+      });
+    }
+
+    if (recherche && !recherche.dataset.active) {
+      recherche.addEventListener("input", afficherListe);
+      recherche.dataset.active = "true";
+    }
+
+    if (filtre && !filtre.dataset.active) {
+      filtre.addEventListener("change", afficherListe);
+      filtre.dataset.active = "true";
+    }
+
+    afficherListe();
+    afficherPanier();
 
   } catch (erreur) {
     console.error("Erreur Firebase :", erreur);
-    liste.textContent = "Impossible de charger les produits. Vérifiez la connexion Firebase et les règles Firestore.";
+    liste.textContent = "Impossible de charger les produits.";
   }
 }
 
 afficherProduits();
+
 </script>
 
 </body>
