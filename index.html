@@ -387,5 +387,123 @@ footer {
    rel="noopener">WhatsApp</a>
 
 </section>
+  
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Configuration Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyAB8WEjaciZ9efDtQIreo1JY38P2aXuQGQ",
+  authDomain: "hsk-multiservices.firebaseapp.com",
+  projectId: "hsk-multiservices",
+  storageBucket: "hsk-multiservices.firebasestorage.app",
+  messagingSenderId: "480812002063",
+  appId: "1:480812002063:web:1fe5d50faf1fd82dd6ec7a",
+  measurementId: "G-TG4E6CKR47"
+};
+
+// Initialisation
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Numéro WhatsApp de HSK MULTISERVICES
+const whatsapp = "224627442147";
+
+// Affichage des produits
+async function afficherProduits() {
+  const liste = document.getElementById("products-list");
+
+  if (!liste) return;
+
+  liste.textContent = "Chargement des produits...";
+
+  try {
+    const resultat = await getDocs(collection(db, "produits"));
+
+    liste.replaceChildren();
+
+    if (resultat.empty) {
+      liste.textContent = "Aucun produit disponible.";
+      return;
+    }
+
+    resultat.forEach((doc) => {
+      const produit = doc.data();
+
+      const nom = produit.nom || produit.name || produit.titre || "Produit";
+      const prix = produit.prix ?? produit.price ?? "";
+      const description = produit.description || "";
+      const image = produit.image || produit.photo || "";
+      const categorie = produit.categorie || produit.category || "";
+
+      const carte = document.createElement("div");
+      carte.className = "product-card";
+
+      if (image) {
+        const photo = document.createElement("img");
+        photo.src = image;
+        photo.alt = nom;
+        photo.loading = "lazy";
+        photo.style.width = "100%";
+        photo.style.height = "220px";
+        photo.style.objectFit = "contain";
+        photo.onerror = () => {
+          photo.style.display = "none";
+        };
+        carte.appendChild(photo);
+      }
+
+      const titre = document.createElement("h3");
+      titre.textContent = nom;
+      carte.appendChild(titre);
+
+      if (categorie) {
+        const cat = document.createElement("p");
+        cat.textContent = categorie;
+        carte.appendChild(cat);
+      }
+
+      if (description) {
+        const desc = document.createElement("p");
+        desc.textContent = description;
+        carte.appendChild(desc);
+      }
+
+      const tarif = document.createElement("p");
+      tarif.textContent = prix !== "" ? "Prix : " + prix + " GNF" : "Prix sur demande";
+      carte.appendChild(tarif);
+
+      const bouton = document.createElement("a");
+      bouton.textContent = "Commander sur WhatsApp";
+      bouton.href = "https://wa.me/" + whatsapp +
+        "?text=" + encodeURIComponent("Bonjour HSK MULTISERVICES, je souhaite commander : " + nom);
+      bouton.target = "_blank";
+      bouton.rel = "noopener noreferrer";
+      bouton.style.display = "inline-block";
+      bouton.style.padding = "12px";
+      bouton.style.background = "#25D366";
+      bouton.style.color = "white";
+      bouton.style.textDecoration = "none";
+      bouton.style.borderRadius = "8px";
+
+      carte.appendChild(bouton);
+      liste.appendChild(carte);
+    });
+
+  } catch (erreur) {
+    console.error("Erreur Firebase :", erreur);
+    liste.textContent = "Impossible de charger les produits. Vérifiez la connexion Firebase et les règles Firestore.";
+  }
+}
+
+afficherProduits();
+</script>
+
 </body>
 </html>
