@@ -385,37 +385,7 @@ footer {
    href="https://wa.me/224627442147"
    target="_blank"
    rel="noopener">WhatsApp</a>
-<script>
-const languageSelector = document.getElementById("language");
 
-function changerLangue(lang) {
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll("[data-fr]").forEach(element => {
-    const traduction = element.getAttribute("data-" + lang);
-
-    if (traduction !== null) {
-      element.textContent = traduction;
-    }
-  });
-}
-
-languageSelector.addEventListener("change", function() {
-  changerLangue(this.value);
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-  <section class="light" id="boutique">
-  <h2 class="section-title">Notre boutique</h2>
-  <p class="intro">
-    Découvrez nos produits et commandez directement sur WhatsApp.
-  </p>
-
-  <div id="products-list" class="cards">
-    <p>Chargement des produits...</p>
-  </div>
 </section>
 </body>
 </html>
