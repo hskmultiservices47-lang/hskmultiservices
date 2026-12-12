@@ -703,6 +703,50 @@ onAuthStateChanged(auth, utilisateur => {
   document.getElementById("admin-password").hidden = !!estAdmin;
 });
 
+// Afficher le panneau uniquement pour l'administrateur
+onAuthStateChanged(auth, utilisateur => {
+  const estAdmin =
+    utilisateur &&
+    utilisateur.email === "ac2855153@gmail.com";
+
+  document.getElementById("admin-panel").hidden = !estAdmin;
+});
+
+// Ajouter un produit dans Firebase
+document.getElementById("product-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const message = document.getElementById("product-message");
+
+  if (!auth.currentUser ||
+      auth.currentUser.email !== "ac2855153@gmail.com") {
+    message.textContent = "Accès refusé.";
+    return;
+  }
+
+  const produit = {
+    nom: document.getElementById("product-name").value.trim(),
+    categorie: document.getElementById("product-category").value.trim(),
+    description: document.getElementById("product-description").value.trim(),
+    prix: Number(document.getElementById("product-price").value),
+    image: document.getElementById("product-image").value.trim()
+  };
+
+  try {
+    await addDoc(collection(db, "produits"), produit);
+
+    message.textContent = "Produit ajouté avec succès !";
+
+    document.getElementById("product-form").reset();
+
+    await afficherProduits();
+
+  } catch (erreur) {
+    console.error(erreur);
+    message.textContent = "Erreur lors de l'ajout du produit.";
+  }
+});
+
 </script>
 
 
