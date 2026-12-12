@@ -705,6 +705,7 @@ onAuthStateChanged(auth, utilisateur => {
 
 </script>
 
+
 <section id="admin-login" class="light">
   <h2>Espace Administrateur HSK</h2>
 
@@ -729,6 +730,33 @@ onAuthStateChanged(auth, utilisateur => {
   </button>
 
   <p id="admin-message"></p>
+</section>
+
+<section id="admin-panel" class="light" hidden>
+  <h2>Gestion des produits HSK</h2>
+
+  <h3>Ajouter un produit</h3>
+
+  <form id="product-form">
+    <input id="product-name" type="text"
+      placeholder="Nom du produit" required>
+
+    <input id="product-category" type="text"
+      placeholder="Catégorie" required>
+
+    <textarea id="product-description"
+      placeholder="Description du produit"></textarea>
+
+    <input id="product-price" type="number"
+      placeholder="Prix en GNF" min="0" required>
+
+    <input id="product-image" type="url"
+      placeholder="Lien de la photo">
+
+    <button type="submit">Ajouter le produit</button>
+  </form>
+
+  <p id="product-message"></p>
 </section>
 
 </body>
