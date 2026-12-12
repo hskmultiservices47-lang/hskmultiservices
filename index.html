@@ -410,11 +410,23 @@ footer {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+
 import {
   getFirestore,
   collection,
-  getDocs
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // Configuration Firebase
 const firebaseConfig = {
@@ -430,6 +442,7 @@ const firebaseConfig = {
 // Initialisation
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
 // Numéro WhatsApp de HSK MULTISERVICES
 const whatsapp = "224627442147";
@@ -645,7 +658,78 @@ async function afficherProduits() {
 
 afficherProduits();
 
+const adminEmail = "ac2855153@gmail.com";
+
+const loginButton = document.getElementById("admin-login-button");
+const logoutButton = document.getElementById("admin-logout-button");
+const adminMessage = document.getElementById("admin-message");
+
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+
+  try {
+    const resultat = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    if (resultat.user.email !== adminEmail) {
+      await signOut(auth);
+      adminMessage.textContent = "Accès réservé à l'administrateur.";
+      return;
+    }
+
+    adminMessage.textContent = "Connexion réussie !";
+  } catch (erreur) {
+    adminMessage.textContent = "Erreur : vérifie ton e-mail et ton mot de passe.";
+    console.error(erreur);
+  }
+});
+
+logoutButton.addEventListener("click", async () => {
+  await signOut(auth);
+  adminMessage.textContent = "Déconnexion réussie.";
+});
+
+onAuthStateChanged(auth, utilisateur => {
+  const estAdmin = utilisateur && utilisateur.email === adminEmail;
+
+  loginButton.hidden = !!estAdmin;
+  logoutButton.hidden = !estAdmin;
+
+  document.getElementById("admin-email").hidden = !!estAdmin;
+  document.getElementById("admin-password").hidden = !!estAdmin;
+});
+
 </script>
+
+<section id="admin-login" class="light">
+  <h2>Espace Administrateur HSK</h2>
+
+  <input
+    type="email"
+    id="admin-email"
+    placeholder="Adresse e-mail"
+  >
+
+  <input
+    type="password"
+    id="admin-password"
+    placeholder="Mot de passe"
+  >
+
+  <button id="admin-login-button">
+    Se connecter
+  </button>
+
+  <button id="admin-logout-button" hidden>
+    Se déconnecter
+  </button>
+
+  <p id="admin-message"></p>
+</section>
 
 </body>
 </html>
