@@ -627,84 +627,16 @@ async function afficherProduits() {
               prixNumerique,
               quantite: 1
             });
-          }
-
-          afficherPanier();
-        };
-
-        carte.appendChild(bouton);
-        // Boutons de gestion réservés à l'administrateur
-if (
-  auth.currentUser &&
-  auth.currentUser.email === "ac2855153@gmail.com"
-) {
-  const modifier = document.createElement("button");
-  modifier.textContent = "Modifier";
-
-  modifier.onclick = async () => {
-    const nouveauNom = prompt("Nouveau nom :", nom);
-    if (nouveauNom === null || !nouveauNom.trim()) return;
-
-    const nouveauPrix = prompt("Nouveau prix en GNF :", prix);
-    if (nouveauPrix === null || nouveauPrix.trim() === "") return;
-
-    try {
-      await updateDoc(doc(db, "produits", produit.id), {
-        nom: nouveauNom.trim(),
-        prix: Number(nouveauPrix)
-      });
-
-      alert("Produit modifié avec succès !");
-      await afficherProduits();
-    } catch (erreur) {
-      console.error(erreur);
-      alert("Erreur lors de la modification.");
     }
-  };
 
-  const supprimer = document.createElement("button");
-  supprimer.textContent = "Supprimer";
+afficherPanier();
+};
 
-  supprimer.onclick = async () => {
-    if (!confirm("Veux-tu vraiment supprimer ce produit ?")) return;
+carte.appendChild(bouton);
 
-    try {
-      await deleteDoc(doc(db, "produits", produit.id));
-
-      alert("Produit supprimé avec succès !");
-      await afficherProduits();
-    } catch (erreur) {
-      console.error(erreur);
-      alert("Erreur lors de la suppression.");
-    }
-  };
-
-  carte.appendChild(modifier);
-  carte.appendChild(supprimer);
+liste.appendChild(carte);
+});
 }
-        liste.appendChild(carte);
-      });
-    }
-
-    if (recherche && !recherche.dataset.active) {
-      recherche.addEventListener("input", afficherListe);
-      recherche.dataset.active = "true";
-    }
-
-    if (filtre && !filtre.dataset.active) {
-      filtre.addEventListener("change", afficherListe);
-      filtre.dataset.active = "true";
-    }
-
-    afficherListe();
-    afficherPanier();
-
-  } catch (erreur) {
-    console.error("Erreur Firebase :", erreur);
-    liste.textContent = "Impossible de charger les produits.";
-  }
-}
-
 afficherProduits();
 
 const adminEmail = "ac2855153@gmail.com";
