@@ -655,7 +655,8 @@ afficherProduits();
 
 const adminEmail = "ac2855153@gmail.com";
 
-  // Afficher les produits dans l'administration
+  
+// Afficher et gérer les produits dans l'administration
 async function afficherProduitsAdmin() {
   const zone = document.getElementById("admin-products-list");
   if (!zone) return;
@@ -664,11 +665,11 @@ async function afficherProduitsAdmin() {
 
   try {
     const resultat = await getDocs(collection(db, "produits"));
-
     zone.replaceChildren();
 
     resultat.docs.forEach(documentProduit => {
       const produit = documentProduit.data();
+      const id = documentProduit.id;
 
       const ligne = document.createElement("div");
       ligne.style.border = "1px solid #ccc";
@@ -681,8 +682,64 @@ async function afficherProduitsAdmin() {
       const prix = document.createElement("p");
       prix.textContent = "Prix : " + (produit.prix || 0) + " GNF";
 
+      const modifier = document.createElement("button");
+      modifier.textContent = "Modifier";
+
+      modifier.onclick = async () => {
+        const nouveauNom = prompt("Nouveau nom :", produit.nom || "");
+        if (nouveauNom === null || !nouveauNom.trim()) return;
+
+        const nouvelleCategorie = prompt("Nouvelle catégorie :", produit.categorie || "");
+        if (nouvelleCategorie === null) return;
+
+        const nouvelleDescription = prompt("Nouvelle description :", produit.description || "");
+        if (nouvelleDescription === null) return;
+
+        const nouveauPrix = prompt("Nouveau prix en GNF :", produit.prix || 0);
+        if (nouveauPrix === null || nouveauPrix.trim() === "" ||
+            !Number.isFinite(Number(nouveauPrix)) || Number(nouveauPrix) < 0) {
+          alert("Prix invalide.");
+          return;
+        }
+
+        try {
+          await updateDoc(doc(db, "produits", id), {
+            nom: nouveauNom.trim(),
+            categorie: nouvelleCategorie.trim(),
+            description: nouvelleDescription.trim(),
+            prix: Number(nouveauPrix)
+          });
+
+          alert("Produit modifié avec succès !");
+          await afficherProduitsAdmin();
+          await afficherProduits();
+        } catch (erreur) {
+          console.error(erreur);
+          alert("Erreur lors de la modification.");
+        }
+      };
+
+      const supprimer = document.createElement("button");
+      supprimer.textContent = "Supprimer";
+
+      supprimer.onclick = async () => {
+        if (!confirm("Veux-tu vraiment supprimer ce produit ?")) return;
+
+        try {
+          await deleteDoc(doc(db, "produits", id));
+          alert("Produit supprimé avec succès !");
+          await afficherProduitsAdmin();
+          await afficherProduits();
+        } catch (erreur) {
+          console.error(erreur);
+          alert("Erreur lors de la suppression.");
+        }
+      };
+
       ligne.appendChild(nom);
       ligne.appendChild(prix);
+      ligne.appendChild(modifier);
+      ligne.appendChild(supprimer);
       zone.appendChild(ligne);
     });
 
@@ -691,6 +748,7 @@ async function afficherProduitsAdmin() {
     zone.textContent = "Erreur de chargement des produits.";
   }
 }
+
 const loginButton = document.getElementById("admin-login-button");
 const logoutButton = document.getElementById("admin-logout-button");
 const adminMessage = document.getElementById("admin-message");
