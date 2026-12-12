@@ -655,6 +655,42 @@ afficherProduits();
 
 const adminEmail = "ac2855153@gmail.com";
 
+  // Afficher les produits dans l'administration
+async function afficherProduitsAdmin() {
+  const zone = document.getElementById("admin-products-list");
+  if (!zone) return;
+
+  zone.textContent = "Chargement des produits...";
+
+  try {
+    const resultat = await getDocs(collection(db, "produits"));
+
+    zone.replaceChildren();
+
+    resultat.docs.forEach(documentProduit => {
+      const produit = documentProduit.data();
+
+      const ligne = document.createElement("div");
+      ligne.style.border = "1px solid #ccc";
+      ligne.style.padding = "10px";
+      ligne.style.margin = "10px 0";
+
+      const nom = document.createElement("p");
+      nom.textContent = produit.nom || "Produit sans nom";
+
+      const prix = document.createElement("p");
+      prix.textContent = "Prix : " + (produit.prix || 0) + " GNF";
+
+      ligne.appendChild(nom);
+      ligne.appendChild(prix);
+      zone.appendChild(ligne);
+    });
+
+  } catch (erreur) {
+    console.error(erreur);
+    zone.textContent = "Erreur de chargement des produits.";
+  }
+}
 const loginButton = document.getElementById("admin-login-button");
 const logoutButton = document.getElementById("admin-logout-button");
 const adminMessage = document.getElementById("admin-message");
@@ -695,18 +731,30 @@ onAuthStateChanged(auth, utilisateur => {
   logoutButton.hidden = !estAdmin;
 
   document.getElementById("admin-email").hidden = !!estAdmin;
-  document.getElementById("admin-password").hidden = !!estAdmin;
-});
+document.getElementById("admin-password").hidden = !!estAdmin;
+
+if (estAdmin) {
+  afficherProduitsAdmin();
+}
 
 // Afficher le panneau uniquement pour l'administrateur
+// Vérifier la connexion administrateur
 onAuthStateChanged(auth, utilisateur => {
-  const estAdmin =
-    utilisateur &&
-    utilisateur.email === "ac2855153@gmail.com";
+  const estAdmin = utilisateur &&
+    utilisateur.email === adminEmail;
+
+  loginButton.hidden = !!estAdmin;
+  logoutButton.hidden = !estAdmin;
+
+  document.getElementById("admin-email").hidden = !!estAdmin;
+  document.getElementById("admin-password").hidden = !!estAdmin;
 
   document.getElementById("admin-panel").hidden = !estAdmin;
-});
 
+  if (estAdmin) {
+    afficherProduitsAdmin();
+  }
+});
 
 // Ajouter un produit dans Firebase
 document.getElementById("product-form").addEventListener("submit", async (e) => {
