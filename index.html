@@ -712,14 +712,20 @@ onAuthStateChanged(auth, utilisateur => {
   document.getElementById("admin-panel").hidden = !estAdmin;
 });
 
+
 // Ajouter un produit dans Firebase
 document.getElementById("product-form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const message = document.getElementById("product-message");
+  const bouton = document.querySelector(
+    '#product-form button[type="submit"]'
+  );
 
-  if (!auth.currentUser ||
-      auth.currentUser.email !== "ac2855153@gmail.com") {
+  if (
+    !auth.currentUser ||
+    auth.currentUser.email !== "ac2855153@gmail.com"
+  ) {
     message.textContent = "Accès refusé.";
     return;
   }
@@ -732,18 +738,25 @@ document.getElementById("product-form").addEventListener("submit", async (e) => 
     image: document.getElementById("product-image").value.trim()
   };
 
+  bouton.disabled = true;
+  bouton.textContent = "Enregistrement...";
+  message.textContent = "";
+
   try {
     await addDoc(collection(db, "produits"), produit);
 
     message.textContent = "Produit ajouté avec succès !";
-
     document.getElementById("product-form").reset();
 
     await afficherProduits();
 
   } catch (erreur) {
-    console.error(erreur);
+    console.error("Erreur Firebase :", erreur);
     message.textContent = "Erreur lors de l'ajout du produit.";
+
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Ajouter le produit";
   }
 });
 
