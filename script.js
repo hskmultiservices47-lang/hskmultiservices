@@ -551,3 +551,88 @@ document.getElementById("product-form").addEventListener("submit", async (e) => 
     bouton.textContent = "Ajouter le produit";
   }
 });
+logoutButton.addEventListener("click", async () => {
+  await signOut(auth);
+  adminMessage.textContent = "Déconnexion réussie.";
+});
+
+// ===== AVIS DES CLIENTS HSK =====
+
+const reviewForm = document.getElementById("review-form");
+const reviewsList = document.getElementById("reviews-list");
+
+// Afficher les avis enregistrés
+async function afficherAvis() {
+  if (!reviewsList) return;
+
+  reviewsList.textContent = "Chargement des avis...";
+
+  try {
+    const resultat = await getDocs(collection(db, "avis-clients"));
+
+    reviewsList.replaceChildren();
+
+    if (resultat.empty) {
+      reviewsList.textContent = "Soyez le premier à laisser un avis !";
+      return;
+    }
+
+    resultat.forEach(documentAvis => {
+      const avis = documentAvis.data();
+
+      const carte = document.createElement("div");
+      carte.className = "review-card";
+
+      const nom = document.createElement("h3");
+      nom.textContent = avis.nom;
+
+      const etoiles = document.createElement("p");
+      etoiles.textContent = "★".repeat(avis.note) + "☆".repeat(5 - avis.note);
+
+      const commentaire = document.createElement("p");
+      commentaire.textContent = avis.commentaire;
+
+      carte.append(nom, etoiles, commentaire);
+      reviewsList.appendChild(carte);
+    });
+
+  } catch (erreur) {
+    console.error("Erreur avis :", erreur);
+    reviewsList.textContent = "Impossible de charger les avis.";
+  }
+}
+
+// Enregistrer un nouvel avis
+if (reviewForm) {
+  reviewForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const nom = document.getElementById("review-name").value.trim();
+    const note = Number(document.getElementById("review-rating").value);
+    const commentaire = document.getElementById("review-comment").value.trim();
+
+    if (!nom || !commentaire || note < 1 || note > 5) {
+      alert("Merci de remplir correctement tous les champs.");
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "avis-clients"), {
+        nom,
+        note,
+        commentaire,
+        date: new Date().toISOString()
+      });
+
+      alert("Merci pour votre avis !");
+      reviewForm.reset();
+      await afficherAvis();
+
+    } catch (erreur) {
+      console.error("Erreur enregistrement :", erreur);
+      alert("Impossible d'enregistrer votre avis.");
+    }
+  });
+}
+
+afficherAvis();
