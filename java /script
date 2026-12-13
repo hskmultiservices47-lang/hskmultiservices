@@ -1,1 +1,441 @@
 
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// Configuration Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyAB8WEjaciZ9efDtQIreo1JY38P2aXuQGQ",
+  authDomain: "hsk-multiservices.firebaseapp.com",
+  projectId: "hsk-multiservices",
+  storageBucket: "hsk-multiservices.firebasestorage.app",
+  messagingSenderId: "480812002063",
+  appId: "1:480812002063:web:1fe5d50faf1fd82dd6ec7a",
+  measurementId: "G-TG4E6CKR47"
+};
+
+// Initialisation
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Numéro WhatsApp de HSK MULTISERVICES
+const whatsapp = "224627442147";
+
+
+// Produits et panier
+let produitsDisponibles = [];
+let panier = [];
+
+const normaliser = texte =>
+  String(texte || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+function afficherPanier() {
+  let zone = document.getElementById("cart-container");
+
+  if (!zone) {
+    zone = document.createElement("div");
+    zone.id = "cart-container";
+    document.getElementById("products-list")
+      .before(zone);
+  }
+
+  zone.replaceChildren();
+
+  const titre = document.createElement("h3");
+  titre.textContent = "🛒 Mon panier (" + panier.reduce((s, p) => s + p.quantite, 0) + ")";
+  zone.appendChild(titre);
+
+  let total = 0;
+
+  panier.forEach((item, index) => {
+    total += item.prixNumerique * item.quantite;
+
+    const ligne = document.createElement("p");
+    ligne.textContent =
+      item.nom + " × " + item.quantite +
+      " — " + (item.prixNumerique * item.quantite).toLocaleString("fr-FR") + " GNF ";
+
+    const retirer = document.createElement("button");
+    retirer.textContent = "Retirer";
+    retirer.onclick = () => {
+      panier.splice(index, 1);
+      afficherPanier();
+    };
+
+    ligne.appendChild(retirer);
+    zone.appendChild(ligne);
+  });
+
+  const montant = document.createElement("p");
+  montant.textContent =
+    "Total : " + total.toLocaleString("fr-FR") + " GNF";
+  zone.appendChild(montant);
+
+  const commander = document.createElement("button");
+  commander.textContent = "Valider ma commande sur WhatsApp";
+  commander.disabled = panier.length === 0;
+
+  commander.onclick = () => {
+    const details = panier.map(p =>
+      p.nom + " × " + p.quantite
+    ).join("\n");
+
+    const message =
+      "Bonjour HSK MULTISERVICES !\n\n" +
+      "Je souhaite commander :\n" + details +
+      "\n\nTotal : " + total.toLocaleString("fr-FR") +
+      " GNF\n\nMerci !";
+
+    window.open(
+      "https://wa.me/" + whatsapp +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  };
+
+  zone.appendChild(commander);
+}
+
+ // Affichage des produits
+async function afficherProduits() {
+  const liste = document.getElementById("products-list");
+  if (!liste) return;
+
+  liste.textContent = "Chargement des produits...";
+
+  try {
+    const resultat = await getDocs(collection(db, "produits"));
+
+    produitsDisponibles = resultat.docs.map(documentProduit => ({
+      id: documentProduit.id,
+      ...documentProduit.data()
+    }));
+
+    const recherche = document.getElementById("search-product");
+    const filtre = document.getElementById("filter-category");
+
+    function afficherListe() {
+      liste.replaceChildren();
+
+      const mot = normaliser(recherche?.value || "");
+      const categorieChoisie = normaliser(filtre?.value || "all");
+
+      const produitsFiltres = produitsDisponibles.filter(p => {
+        const nom = p.nom || p.name || p.titre || "Produit";
+        const categorie = p.categorie || p.category || "";
+
+        return normaliser(nom).includes(mot) &&
+          (categorieChoisie === "all" ||
+           normaliser(categorie) === categorieChoisie);
+      });
+
+      if (produitsFiltres.length === 0) {
+        liste.textContent = "Aucun produit disponible.";
+        return;
+      }
+
+      produitsFiltres.forEach(produit => {
+        const nom = produit.nom || produit.name || produit.titre || "Produit";
+        const prix = produit.prix ?? produit.price ?? "";
+        const description = produit.description || "";
+        const image = produit.image || produit.photo || "";
+        const categorie = produit.categorie || produit.category || "";
+
+        const prixNumerique = Number(
+          String(prix).replace(/[^\d]/g, "")
+        ) || 0;
+
+        const carte = document.createElement("div");
+        carte.className = "product-card";
+
+        if (image) {
+          const photo = document.createElement("img");
+          photo.src = image;
+          photo.alt = nom;
+          photo.loading = "lazy";
+          photo.style.width = "100%";
+          photo.style.height = "220px";
+          photo.style.objectFit = "contain";
+          photo.onerror = () => photo.style.display = "none";
+          carte.appendChild(photo);
+        }
+
+        const titre = document.createElement("h3");
+        titre.textContent = nom;
+        carte.appendChild(titre);
+
+        const cat = document.createElement("p");
+        cat.textContent = categorie;
+        carte.appendChild(cat);
+
+        const desc = document.createElement("p");
+        desc.textContent = description;
+        carte.appendChild(desc);
+
+        const tarif = document.createElement("p");
+        tarif.textContent = prix !== ""
+          ? "Prix : " + prix + " GNF"
+          : "Prix sur demande";
+        carte.appendChild(tarif);
+
+        const bouton = document.createElement("button");
+        bouton.textContent = "Ajouter au panier";
+
+        bouton.onclick = () => {
+          const existant = panier.find(p => p.id === produit.id);
+
+          if (existant) {
+            existant.quantite++;
+          } else {
+            panier.push({
+              id: produit.id,
+              nom,
+              prixNumerique,
+              quantite: 1
+            });
+          }
+
+          afficherPanier();
+        };
+
+        carte.appendChild(bouton);
+        liste.appendChild(carte);
+      });
+    }
+
+    if (recherche && !recherche.dataset.active) {
+      recherche.addEventListener("input", afficherListe);
+      recherche.dataset.active = "true";
+    }
+
+    if (filtre && !filtre.dataset.active) {
+      filtre.addEventListener("change", afficherListe);
+      filtre.dataset.active = "true";
+    }
+
+    afficherListe();
+    afficherPanier();
+
+  } catch (erreur) {
+    console.error("Erreur Firebase :", erreur);
+    liste.textContent = "Impossible de charger les produits.";
+  }
+}
+
+afficherProduits();
+
+const adminEmail = "ac2855153@gmail.com";
+
+  
+// Afficher et gérer les produits dans l'administration
+async function afficherProduitsAdmin() {
+  const zone = document.getElementById("admin-products-list");
+  if (!zone) return;
+
+  zone.textContent = "Chargement des produits...";
+
+  try {
+    const resultat = await getDocs(collection(db, "produits"));
+    zone.replaceChildren();
+
+    resultat.docs.forEach(documentProduit => {
+      const produit = documentProduit.data();
+      const id = documentProduit.id;
+
+      const ligne = document.createElement("div");
+      ligne.style.border = "1px solid #ccc";
+      ligne.style.padding = "10px";
+      ligne.style.margin = "10px 0";
+
+      const nom = document.createElement("p");
+      nom.textContent = produit.nom || "Produit sans nom";
+
+      const prix = document.createElement("p");
+      prix.textContent = "Prix : " + (produit.prix || 0) + " GNF";
+
+      const modifier = document.createElement("button");
+      modifier.textContent = "Modifier";
+
+      modifier.onclick = async () => {
+        const nouveauNom = prompt("Nouveau nom :", produit.nom || "");
+        if (nouveauNom === null || !nouveauNom.trim()) return;
+
+        const nouvelleCategorie = prompt("Nouvelle catégorie :", produit.categorie || "");
+        if (nouvelleCategorie === null) return;
+
+        const nouvelleDescription = prompt("Nouvelle description :", produit.description || "");
+        if (nouvelleDescription === null) return;
+
+        const nouveauPrix = prompt("Nouveau prix en GNF :", produit.prix || 0);
+        if (nouveauPrix === null || nouveauPrix.trim() === "" ||
+            !Number.isFinite(Number(nouveauPrix)) || Number(nouveauPrix) < 0) {
+          alert("Prix invalide.");
+          return;
+        }
+
+        try {
+          await updateDoc(doc(db, "produits", id), {
+            nom: nouveauNom.trim(),
+            categorie: nouvelleCategorie.trim(),
+            description: nouvelleDescription.trim(),
+            prix: Number(nouveauPrix)
+          });
+
+          alert("Produit modifié avec succès !");
+          await afficherProduitsAdmin();
+          await afficherProduits();
+        } catch (erreur) {
+          console.error(erreur);
+          alert("Erreur lors de la modification.");
+        }
+      };
+
+      const supprimer = document.createElement("button");
+      supprimer.textContent = "Supprimer";
+
+      supprimer.onclick = async () => {
+        if (!confirm("Veux-tu vraiment supprimer ce produit ?")) return;
+
+        try {
+          await deleteDoc(doc(db, "produits", id));
+          alert("Produit supprimé avec succès !");
+          await afficherProduitsAdmin();
+          await afficherProduits();
+        } catch (erreur) {
+          console.error(erreur);
+          alert("Erreur lors de la suppression.");
+        }
+      };
+
+      ligne.appendChild(nom);
+      ligne.appendChild(prix);
+      ligne.appendChild(modifier);
+      ligne.appendChild(supprimer);
+      zone.appendChild(ligne);
+    });
+
+  } catch (erreur) {
+    console.error(erreur);
+    zone.textContent = "Erreur de chargement des produits.";
+  }
+}
+
+const loginButton = document.getElementById("admin-login-button");
+const logoutButton = document.getElementById("admin-logout-button");
+const adminMessage = document.getElementById("admin-message");
+
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+
+  try {
+    const resultat = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    if (resultat.user.email !== adminEmail) {
+      await signOut(auth);
+      adminMessage.textContent = "Accès réservé à l'administrateur.";
+      return;
+    }
+
+    adminMessage.textContent = "Connexion réussie !";
+  } catch (erreur) {
+    adminMessage.textContent = "Erreur : vérifie ton e-mail et ton mot de passe.";
+    console.error(erreur);
+  }
+});
+
+logoutButton.addEventListener("click", async () => {
+  await signOut(auth);
+  adminMessage.textContent = "Déconnexion réussie.";
+});
+  
+// Afficher le panneau uniquement pour l'administrateur
+// Vérifier la connexion administrateur
+onAuthStateChanged(auth, utilisateur => {
+  const estAdmin = utilisateur &&
+    utilisateur.email === adminEmail;
+
+  loginButton.hidden = !!estAdmin;
+  logoutButton.hidden = !estAdmin;
+
+  document.getElementById("admin-email").hidden = !!estAdmin;
+  document.getElementById("admin-password").hidden = !!estAdmin;
+
+  document.getElementById("admin-panel").hidden = !estAdmin;
+
+  if (estAdmin) {
+    afficherProduitsAdmin();
+  }
+});
+
+// Ajouter un produit dans Firebase
+document.getElementById("product-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const message = document.getElementById("product-message");
+  const bouton = document.querySelector(
+    '#product-form button[type="submit"]'
+  );
+
+  if (
+    !auth.currentUser ||
+    auth.currentUser.email !== "ac2855153@gmail.com"
+  ) {
+    message.textContent = "Accès refusé.";
+    return;
+  }
+
+  const produit = {
+    nom: document.getElementById("product-name").value.trim(),
+    categorie: document.getElementById("product-category").value.trim(),
+    description: document.getElementById("product-description").value.trim(),
+    prix: Number(document.getElementById("product-price").value),
+    image: document.getElementById("product-image").value.trim()
+  };
+
+  bouton.disabled = true;
+  bouton.textContent = "Enregistrement...";
+  message.textContent = "";
+
+  try {
+    await addDoc(collection(db, "produits"), produit);
+
+    message.textContent = "Produit ajouté avec succès !";
+    document.getElementById("product-form").reset();
+
+    await afficherProduits();
+
+  } catch (erreur) {
+    console.error("Erreur Firebase :", erreur);
+    message.textContent = "Erreur lors de l'ajout du produit.";
+
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Ajouter le produit";
+  }
+});
