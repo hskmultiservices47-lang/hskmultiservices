@@ -139,26 +139,82 @@ section { padding: 75px 8%; }
 
 .light { background: var(--light); }
 
+/* COOPÉRATION CHINE - GUINÉE */
 .cooperation {
-  background: var(--blue);
+  background: linear-gradient(135deg, #123b63, #0867aa);
   color: white;
   text-align: center;
+  padding: 80px 7%;
 }
 
-.cooperation h2 { font-size: 32px; margin-bottom: 20px; }
+.cooperation h2 {
+  font-size: 34px;
+  margin-bottom: 25px;
+  color: white;
+}
 
 .cooperation p {
-  max-width: 750px;
-  margin: auto;
-  color: #e2eaf3;
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: #f0f6fc;
+  font-size: 18px;
+  line-height: 1.8;
 }
 
+.cooperation a {
+  display: inline-block;
+  background: white;
+  color: #123b63;
+  padding: 15px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.cooperation a:hover {
+  background: #1685d4;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* CONTACT */
 .contact {
-  background: var(--light);
+  background: #f4f8fc;
   text-align: center;
+  padding: 80px 7%;
 }
 
-.contact p { margin: 10px 0; }
+.contact h2 {
+  color: #123b63;
+  font-size: 34px;
+  margin-bottom: 25px;
+}
+
+.contact p {
+  margin: 15px 0;
+  font-size: 18px;
+  color: #142438;
+  line-height: 1.7;
+}
+
+.contact a {
+  display: inline-block;
+  background: #20b95b;
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.contact a:hover {
+  background: #168c43;
+  transform: translateY(-3px);
+}
 
 footer {
   padding: 28px;
