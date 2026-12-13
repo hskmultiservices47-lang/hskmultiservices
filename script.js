@@ -220,8 +220,76 @@ async function afficherProduits() {
           afficherPanier();
         };
 
-        carte.appendChild(bouton);
-        liste.appendChild(carte);
+carte.appendChild(bouton);
+
+// Bouton pour voir les détails
+const details = document.createElement("button");
+details.textContent = "Voir les détails";
+details.onclick = () => {
+  const ancienneFenetre = document.querySelector(".product-modal-overlay");
+  if (ancienneFenetre) ancienneFenetre.remove();
+
+  const overlay = document.createElement("div");
+  overlay.className = "product-modal-overlay";
+  overlay.style.display = "flex";
+
+  const fenetre = document.createElement("div");
+  fenetre.className = "product-modal";
+
+  const fermer = document.createElement("button");
+  fermer.className = "close-modal";
+  fermer.textContent = "×";
+  fermer.onclick = () => overlay.remove();
+  fenetre.appendChild(fermer);
+
+  if (image) {
+    const grandePhoto = document.createElement("img");
+    grandePhoto.src = image;
+    grandePhoto.alt = nom;
+    fenetre.appendChild(grandePhoto);
+  }
+
+  const titreDetail = document.createElement("h2");
+  titreDetail.textContent = nom;
+  fenetre.appendChild(titreDetail);
+
+  const categorieDetail = document.createElement("p");
+  categorieDetail.textContent = "Catégorie : " + categorie;
+  fenetre.appendChild(categorieDetail);
+
+  const descriptionDetail = document.createElement("p");
+  descriptionDetail.textContent = description;
+  fenetre.appendChild(descriptionDetail);
+
+  const prixDetail = document.createElement("p");
+  prixDetail.textContent = prix !== ""
+    ? "Prix : " + prix + " GNF"
+    : "Prix sur demande";
+  fenetre.appendChild(prixDetail);
+
+  const commander = document.createElement("button");
+  commander.textContent = "Commander sur WhatsApp";
+  commander.onclick = () => {
+    const message = "Bonjour HSK MULTISERVICES, je souhaite commander : " +
+      nom + ". Prix : " + prix + " GNF.";
+    window.open(
+      "https://wa.me/224627442147?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  };
+  fenetre.appendChild(commander);
+
+  overlay.appendChild(fenetre);
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.remove();
+  };
+
+  document.body.appendChild(overlay);
+};
+
+carte.appendChild(details);
+liste.appendChild(carte);
+
       });
     }
 
