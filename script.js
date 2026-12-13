@@ -251,12 +251,23 @@ const fermerAvecEchap = (e) => {
 
 document.addEventListener("keydown", fermerAvecEchap);
 
-  if (image) {
-    const grandePhoto = document.createElement("img");
-    grandePhoto.src = image;
-    grandePhoto.alt = nom;
-    fenetre.appendChild(grandePhoto);
-  }
+ 
+if (image) {
+  const grandePhoto = document.createElement("img");
+  grandePhoto.src = image;
+  grandePhoto.alt = nom;
+  fenetre.appendChild(grandePhoto);
+} else {
+  const photoManquante = document.createElement("div");
+  photoManquante.textContent = "Photo bientôt disponible";
+  photoManquante.style.background = "#f4f8fc";
+  photoManquante.style.padding = "70px 15px";
+  photoManquante.style.textAlign = "center";
+  photoManquante.style.color = "#123b63";
+  photoManquante.style.borderRadius = "12px";
+  fenetre.appendChild(photoManquante);
+}
+
 
   const titreDetail = document.createElement("h2");
   titreDetail.textContent = nom;
