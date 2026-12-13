@@ -299,6 +299,29 @@ if (image) {
   };
   fenetre.appendChild(commander);
 
+const ajouterPanier = document.createElement("button");
+ajouterPanier.textContent = "Ajouter au panier";
+
+ajouterPanier.onclick = () => {
+  const existant = panier.find(p => p.id === produit.id);
+
+  if (existant) {
+    existant.quantite++;
+  } else {
+    panier.push({
+      id: produit.id,
+      nom,
+      prixNumerique,
+      quantite: 1
+    });
+  }
+
+  afficherPanier();
+  overlay.remove();
+};
+
+fenetre.appendChild(ajouterPanier);
+
   overlay.appendChild(fenetre);
   overlay.onclick = (e) => {
     if (e.target === overlay) overlay.remove();
