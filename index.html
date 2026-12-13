@@ -207,6 +207,40 @@
 
 </main>
 
+<section id="avis-clients" class="light">
+  <h2>Avis de nos clients</h2>
+  <p>Votre satisfaction est notre priorité chez HSK MULTISERVICES.</p>
+
+  <form id="review-form">
+    <input
+      type="text"
+      id="review-name"
+      placeholder="Votre nom"
+      required
+    >
+
+    <select id="review-rating" required>
+      <option value="">Choisissez une note</option>
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Très bien</option>
+      <option value="3">★★★ - Bien</option>
+      <option value="2">★★ - Moyen</option>
+      <option value="1">★ - À améliorer</option>
+    </select>
+
+    <textarea
+      id="review-comment"
+      placeholder="Écrivez votre commentaire..."
+      required
+    ></textarea>
+
+    <button type="submit">Envoyer mon avis</button>
+  </form>
+
+  <div id="reviews-list">
+    Les avis de nos clients apparaîtront ici.
+  </div>
+</section>
 <footer>
   <p>© <span id="year"></span> HSK MULTISERVICES. All rights reserved.</p>
   <p>Guinea 🇬🇳 | China 🇨🇳</p>
