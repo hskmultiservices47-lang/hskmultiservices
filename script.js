@@ -242,6 +242,15 @@ details.onclick = () => {
   fermer.onclick = () => overlay.remove();
   fenetre.appendChild(fermer);
 
+const fermerAvecEchap = (e) => {
+  if (e.key === "Escape") {
+    overlay.remove();
+    document.removeEventListener("keydown", fermerAvecEchap);
+  }
+};
+
+document.addEventListener("keydown", fermerAvecEchap);
+
   if (image) {
     const grandePhoto = document.createElement("img");
     grandePhoto.src = image;
