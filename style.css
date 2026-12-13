@@ -156,22 +156,29 @@ section { padding: 75px 8%; }
   line-height: 1.6;
 }
 
+
 .card button,
 .card .btn {
   display: inline-block;
-  background: var(--blue);
+  width: 100%;
+  background: #168447;
   color: white;
   border: none;
-  padding: 12px 18px;
-  border-radius: 9px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: .3s;
+  transition: all .3s ease;
 }
 
 .card button:hover,
 .card .btn:hover {
-  background: var(--accent);
+  background: #106b38;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(22, 132, 71, 0.25);
 }
 
 .light {
