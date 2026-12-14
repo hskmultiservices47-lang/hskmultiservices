@@ -156,36 +156,47 @@ async function afficherProduits() {
         return;
       }
 
-      produitsFiltres.forEach(produit => {
-        const nom = produit.nom || produit.name || produit.titre || "Produit";
-        const prix = produit.prix ?? produit.price ?? "";
-        const description = produit.description || "";
-        const image = produit.image || produit.photo || "";
-        const categorie = produit.categorie || produit.category || "";
+produitsFiltres.sort((a, b) => {
+  const ordre = {
+    "Promotion": 1,
+    "Populaire": 2
+  };
 
-        const prixNumerique = Number(
-          String(prix).replace(/[^\d]/g, "")
-        ) || 0;
+  return (ordre[a.badge] || 3) - (ordre[b.badge] || 3);
+});
 
-        const carte = document.createElement("div");
-        carte.className = "product-card"; 
-const badgeTexte = produit.badge || "";
+produitsFiltres.forEach(produit => {
+
+  const nom = produit.nom || produit.name || produit.titre || "Produit";
+  const prix = produit.prix ?? produit.price ?? "";
+  const description = produit.description || "";
+  const image = produit.image || produit.photo || "";
+  const categorie = produit.categorie || produit.category || "";
+
+  const prixNumerique = Number(
+    String(prix).replace(/[^\d]/g, "")
+  ) || 0;
+
+  const carte = document.createElement("div");
+  carte.className = "product-card";
+
+ const badgeTexte = produit.badge || "";
 
 if (badgeTexte) {
   const badge = document.createElement("span");
   badge.textContent = badgeTexte;
- badge.className = "product-badge";
+  badge.className = "product-badge";
 
-if (badgeTexte === "Populaire") {
-  badge.classList.add("populaire");
-}
+  if (badgeTexte === "Populaire") {
+    badge.classList.add("populaire");
+  }
 
-if (badgeTexte === "Promotion") {
-  badge.classList.add("promotion");
-}
+  if (badgeTexte === "Promotion") {
+    badge.classList.add("promotion");
+  }
+
   carte.appendChild(badge);
 }
-
 
         if (image) {
           const photo = document.createElement("img");
