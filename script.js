@@ -169,10 +169,14 @@ async function afficherProduits() {
 
         const carte = document.createElement("div");
         carte.className = "product-card"; 
-const badge = document.createElement("span");
-badge.textContent = "Nouveau";
-badge.className = "product-badge";
-carte.appendChild(badge);
+const badgeTexte = produit.badge || "";
+
+if (badgeTexte) {
+  const badge = document.createElement("span");
+  badge.textContent = badgeTexte;
+  badge.className = "product-badge";
+  carte.appendChild(badge);
+}
 
 
         if (image) {
@@ -404,17 +408,27 @@ async function afficherProduitsAdmin() {
         const nouvelleDescription = prompt("Nouvelle description :", produit.description || "");
         if (nouvelleDescription === null) return;
 
-        const nouveauPrix = prompt("Nouveau prix en GNF :", produit.prix || 0);
-        if (nouveauPrix === null || nouveauPrix.trim() === "" ||
-            !Number.isFinite(Number(nouveauPrix)) || Number(nouveauPrix) < 0) {
-          alert("Prix invalide.");
-          return;
-        }
+      
+const nouveauPrix = prompt("Nouveau prix en GNF :", produit.prix || 0);
+
+if (nouveauPrix === null || nouveauPrix.trim() === "" ||
+    !Number.isFinite(Number(nouveauPrix)) || Number(nouveauPrix) < 0) {
+  alert("Prix invalide.");
+  return;
+}
+
+const nouveauBadge = prompt(
+  "Nouveau badge : Nouveau, Populaire, Promotion ou laisser vide :",
+  produit.badge || ""
+);
+
+if (nouveauBadge === null) return;
 
         try {
           await updateDoc(doc(db, "produits", id), {
             nom: nouveauNom.trim(),
             categorie: nouvelleCategorie.trim(),
+           badge: nouveauBadge.trim(),
             description: nouvelleDescription.trim(),
             prix: Number(nouveauPrix)
           });
@@ -527,13 +541,16 @@ document.getElementById("product-form").addEventListener("submit", async (e) => 
     return;
   }
 
-  const produit = {
-    nom: document.getElementById("product-name").value.trim(),
-    categorie: document.getElementById("product-category").value.trim(),
-    description: document.getElementById("product-description").value.trim(),
-    prix: Number(document.getElementById("product-price").value),
-    image: document.getElementById("product-image").value.trim()
-  };
+  
+const produit = {
+  nom: document.getElementById("product-name").value.trim(),
+  categorie: document.getElementById("product-category").value.trim(),
+  badge: document.getElementById("product-badge").value,
+  description: document.getElementById("product-description").value.trim(),
+  prix: Number(document.getElementById("product-price").value),
+  image: document.getElementById("product-image").value.trim()
+};
+
 
   bouton.disabled = true;
   bouton.textContent = "Enregistrement...";
