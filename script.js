@@ -174,7 +174,15 @@ const badgeTexte = produit.badge || "";
 if (badgeTexte) {
   const badge = document.createElement("span");
   badge.textContent = badgeTexte;
-  badge.className = "product-badge";
+ badge.className = "product-badge";
+
+if (badgeTexte === "Populaire") {
+  badge.classList.add("populaire");
+}
+
+if (badgeTexte === "Promotion") {
+  badge.classList.add("promotion");
+}
   carte.appendChild(badge);
 }
 
