@@ -617,3 +617,23 @@ footer {
   margin-bottom: 12px;
   width: fit-content;
 }
+
+.product-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  width: fit-content;
+  background: #168447;
+  color: white;
+}
+
+.product-badge.populaire {
+  background: #1674c5;
+}
+
+.product-badge.promotion {
+  background: #ed8b16;
+}
