@@ -667,6 +667,7 @@ if (reviewForm) {
 
       alert("Merci pour votre avis !");
       reviewForm.reset();
+      
       await afficherAvis();
 
     } catch (erreur) {
@@ -677,3 +678,28 @@ if (reviewForm) {
 }
 
 afficherAvis();
+
+// ===== TRADUCTION DU SITE =====
+
+const selectLangue = document.getElementById("language");
+
+function changerLangue(langue) {
+  document.querySelectorAll("[data-fr][data-en][data-zh]").forEach(element => {
+    const traduction = element.getAttribute("data-" + langue);
+
+    if (traduction !== null) {
+      element.textContent = traduction;
+    }
+  });
+
+  document.documentElement.lang = langue;
+}
+
+if (selectLangue) {
+  selectLangue.addEventListener("change", () => {
+    changerLangue(selectLangue.value);
+  });
+
+  changerLangue(selectLangue.value);
+}
+
