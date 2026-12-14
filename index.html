@@ -253,7 +253,10 @@
     placeholder="Votre nom"
     required
   >
-    <select id="review-rating" required>
+   <select id="review-rating" required
+        data-placeholder-fr="Choisissez une note"
+        data-placeholder-en="Choose a rating"
+        data-placeholder-zh="请选择评分">
   <option value="" data-fr="Choisissez une note" data-en="Choose a rating" data-zh="请选择评分">Choisissez une note</option>
      <option value="5" data-fr="★★★★★ - Excellent" data-en="★★★★★ - Excellent" data-zh="★★★★★ - 非常好">★★★★★ - Excellent</option>
 <option value="4" data-fr="★★★★ - Très bien" data-en="★★★★ - Very good" data-zh="★★★★ - 很好">★★★★ - Très bien</option>
@@ -314,11 +317,15 @@
     placeholder="Adresse e-mail"
   >
 
-  <input
-    type="password"
-    id="admin-password"
-    placeholder="Mot de passe"
-  >
+ <input
+  type="text"
+  id="review-name"
+  placeholder="Votre nom"
+  data-placeholder-fr="Votre nom"
+  data-placeholder-en="Your name"
+  data-placeholder-zh="您的姓名"
+  required
+>
 
   <button id="admin-login-button">
     Se connecter
