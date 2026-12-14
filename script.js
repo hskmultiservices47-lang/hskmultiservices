@@ -683,7 +683,10 @@ afficherAvis();
 
 const selectLangue = document.getElementById("language");
 
+
 function changerLangue(langue) {
+
+  // Traduire les textes
   document.querySelectorAll("[data-fr][data-en][data-zh]").forEach(element => {
     const traduction = element.getAttribute("data-" + langue);
 
@@ -692,6 +695,16 @@ function changerLangue(langue) {
     }
   });
 
+  // Traduire les champs de saisie
+  document.querySelectorAll("[data-placeholder-fr][data-placeholder-en][data-placeholder-zh]").forEach(element => {
+    const traduction = element.getAttribute("data-placeholder-" + langue);
+
+    if (traduction !== null) {
+      element.placeholder = traduction;
+    }
+  });
+
+  // Traduire la langue du document
   document.documentElement.lang = langue;
 }
 
