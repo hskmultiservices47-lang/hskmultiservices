@@ -168,7 +168,12 @@ async function afficherProduits() {
         ) || 0;
 
         const carte = document.createElement("div");
-        carte.className = "product-card";
+        carte.className = "product-card"; 
+const badge = document.createElement("span");
+badge.textContent = "Nouveau";
+badge.className = "product-badge";
+carte.appendChild(badge);
+
 
         if (image) {
           const photo = document.createElement("img");
