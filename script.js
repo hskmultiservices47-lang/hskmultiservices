@@ -14,12 +14,16 @@ import {
   doc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+
 import {
   getAuth,
   signInWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  setPersistence,
+  browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 
 // Configuration Firebase
 const firebaseConfig = {
@@ -495,11 +499,14 @@ const loginButton = document.getElementById("admin-login-button");
 const logoutButton = document.getElementById("admin-logout-button");
 const adminMessage = document.getElementById("admin-message");
 
+
 loginButton.addEventListener("click", async () => {
   const email = document.getElementById("admin-email").value.trim();
   const password = document.getElementById("admin-password").value;
 
   try {
+    await setPersistence(auth, browserSessionPersistence);
+
     const resultat = await signInWithEmailAndPassword(
       auth,
       email,
@@ -513,18 +520,14 @@ loginButton.addEventListener("click", async () => {
     }
 
     adminMessage.textContent = "Connexion réussie !";
+
   } catch (erreur) {
     adminMessage.textContent = "Erreur : vérifie ton e-mail et ton mot de passe.";
     console.error(erreur);
   }
 });
 
-logoutButton.addEventListener("click", async () => {
-  await signOut(auth);
-  adminMessage.textContent = "Déconnexion réussie.";
-});
-  
-// Afficher le panneau uniquement pour l'administrateur
+
 // Vérifier la connexion administrateur
 onAuthStateChanged(auth, utilisateur => {
   const estAdmin = utilisateur &&
