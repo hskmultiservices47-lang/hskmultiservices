@@ -11,9 +11,10 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
-  doc
+  doc,
+  query,
+  where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 
 import {
   getAuth,
@@ -612,7 +613,11 @@ async function afficherAvis() {
   reviewsList.textContent = "Chargement des avis...";
 
   try {
-    const resultat = await getDocs(collection(db, "avis-clients"));
+  const avisApprouves = query(
+  collection(db, "avis-clients"),
+  where("statut", "==", "approuve")
+);
+const resultat = await getDocs(avisApprouves);
 
     reviewsList.replaceChildren();
 
@@ -646,6 +651,7 @@ async function afficherAvis() {
   }
 }
 
+
 // Enregistrer un nouvel avis
 if (reviewForm) {
   reviewForm.addEventListener("submit", async (e) => {
@@ -665,13 +671,12 @@ if (reviewForm) {
         nom,
         note,
         commentaire,
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
+        statut: "en_attente"
       });
 
-      alert("Merci pour votre avis !");
+      alert("Merci ! Votre avis sera publié après validation.");
       reviewForm.reset();
-      
-      await afficherAvis();
 
     } catch (erreur) {
       console.error("Erreur enregistrement :", erreur);
@@ -681,41 +686,3 @@ if (reviewForm) {
 }
 
 afficherAvis();
-
-// ===== TRADUCTION DU SITE =====
-
-const selectLangue = document.getElementById("language");
-
-
-function changerLangue(langue) {
-
-  // Traduire les textes
-  document.querySelectorAll("[data-fr][data-en][data-zh]").forEach(element => {
-    const traduction = element.getAttribute("data-" + langue);
-
-    if (traduction !== null) {
-      element.textContent = traduction;
-    }
-  });
-
-  // Traduire les champs de saisie
-  document.querySelectorAll("[data-placeholder-fr][data-placeholder-en][data-placeholder-zh]").forEach(element => {
-    const traduction = element.getAttribute("data-placeholder-" + langue);
-
-    if (traduction !== null) {
-      element.placeholder = traduction;
-    }
-  });
-
-  // Traduire la langue du document
-  document.documentElement.lang = langue;
-}
-
-if (selectLangue) {
-  selectLangue.addEventListener("change", () => {
-    changerLangue(selectLangue.value);
-  });
-
-  changerLangue(selectLangue.value);
-}
-
