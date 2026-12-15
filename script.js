@@ -686,3 +686,61 @@ if (reviewForm) {
 }
 
 afficherAvis();
+// Gérer les avis en attente dans l'administration
+async function afficherAvisAdmin() {
+  const liste = document.getElementById("admin-reviews-list");
+  if (!liste) return;
+
+  liste.textContent = "Chargement des avis en attente...";
+
+  try {
+    const avisEnAttente = query(
+      collection(db, "avis-clients"),
+      where("statut", "==", "en_attente")
+    );
+
+    const resultat = await getDocs(avisEnAttente);
+    liste.replaceChildren();
+
+    if (resultat.empty) {
+      liste.textContent = "Aucun avis en attente.";
+      return;
+    }
+
+    resultat.forEach(documentAvis => {
+      const avis = documentAvis.data();
+      const carte = document.createElement("div");
+
+      const nom = document.createElement("h3");
+      nom.textContent = avis.nom;
+
+      const commentaire = document.createElement("p");
+      commentaire.textContent = avis.commentaire;
+
+      const bouton = document.createElement("button");
+      bouton.textContent = "Approuver";
+
+      bouton.addEventListener("click", async () => {
+        try {
+          await updateDoc(
+            doc(db, "avis-clients", documentAvis.id),
+            { statut: "approuve" }
+          );
+
+          await afficherAvisAdmin();
+          await afficherAvis();
+        } catch (erreur) {
+          console.error(erreur);
+          alert("Impossible d'approuver cet avis.");
+        }
+      });
+
+      carte.append(nom, commentaire, bouton);
+      liste.appendChild(carte);
+    });
+
+  } catch (erreur) {
+    console.error("Erreur avis administrateur :", erreur);
+    liste.textContent = "Impossible de charger les avis.";
+  }
+}
