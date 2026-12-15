@@ -310,28 +310,30 @@
 
 <section id="admin-login" class="light">
   <h2>Espace Administrateur HSK</h2>
+<input
+  type="email"
+  id="admin-email"
+  placeholder="Adresse e-mail"
+  autocomplete="off"
+>
 
-  <input
-    type="email"
-    id="admin-email"
-    placeholder="Adresse e-mail"
-  >
 <input
   type="password"
   id="admin-password"
   placeholder="Mot de passe"
+  autocomplete="new-password"
 >
-  <button id="admin-login-button">
-    Se connecter
-  </button>
 
-  <button id="admin-logout-button" hidden>
-    Se déconnecter
-  </button>
+<button id="admin-login-button">
+  Se connecter
+</button>
 
-  <p id="admin-message"></p>
-</section>
+<button id="admin-logout-button" hidden>
+  Se déconnecter
+</button>
 
+<p id="admin-message"></p>
+  </section>
 <section id="admin-panel" class="light" hidden>
   <h2>Gestion des produits HSK</h2>
 
