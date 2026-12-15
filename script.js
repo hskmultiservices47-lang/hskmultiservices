@@ -735,7 +735,22 @@ async function afficherAvisAdmin() {
         }
       });
 
-      carte.append(nom, commentaire, bouton);
+      const supprimer = document.createElement("button");
+supprimer.textContent = "Supprimer";
+
+supprimer.addEventListener("click", async () => {
+  if (!confirm("Voulez-vous vraiment supprimer cet avis ?")) return;
+
+  try {
+    await deleteDoc(doc(db, "avis-clients", documentAvis.id));
+    await afficherAvisAdmin();
+  } catch (erreur) {
+    console.error(erreur);
+    alert("Impossible de supprimer cet avis.");
+  }
+});
+
+carte.append(nom, commentaire, bouton, supprimer);
       liste.appendChild(carte);
     });
 
