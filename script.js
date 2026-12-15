@@ -541,10 +541,10 @@ onAuthStateChanged(auth, utilisateur => {
   document.getElementById("admin-password").hidden = !!estAdmin;
 
   document.getElementById("admin-panel").hidden = !estAdmin;
-
-  if (estAdmin) {
-    afficherProduitsAdmin();
-  }
+if (estAdmin) {
+  afficherProduitsAdmin();
+  afficherAvisAdmin();
+}
 });
 
 // Ajouter un produit dans Firebase
