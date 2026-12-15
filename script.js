@@ -36,11 +36,10 @@ const firebaseConfig = {
   measurementId: "G-TG4E6CKR47"
 };
 
-// Initialisation
+/// Initialisation
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-await setPersistence(auth, browserSessionPersistence);
 
 // Numéro WhatsApp de HSK MULTISERVICES
 const whatsapp = "224627442147";
