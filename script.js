@@ -448,7 +448,12 @@ function commanderWhatsApp(id) {
         const lien = "https://wa.me/" + whatsapp +
             "?text=" + encodeURIComponent(message);
 
-        window.location.href = lien;
+        if (confirm(
+    "Votre commande est prête !\n\n" +
+    "Voulez-vous continuer sur WhatsApp ?"
+)) {
+    window.location.href = lien;
+}
     };
 }
 
