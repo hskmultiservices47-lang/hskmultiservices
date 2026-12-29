@@ -1369,3 +1369,30 @@ async function rechercherProduitHSK(code) {
     }
 }
 console.log("HSK : script chargé");
+let scannerHSK = null;
+
+document.getElementById("scan-barcode")
+  ?.addEventListener("click", async () => {
+
+    const lecteur = document.getElementById("barcode-reader");
+    lecteur.style.display = "block";
+
+    scannerHSK = new Html5Qrcode("barcode-reader");
+
+    try {
+      await scannerHSK.start(
+        { facingMode: "environment" },
+        { fps: 10 },
+        async (code) => {
+          await scannerHSK.stop();
+          scannerHSK.clear();
+          lecteur.style.display = "none";
+
+          await rechercherProduitHSK(code);
+        }
+      );
+    } catch (erreur) {
+      document.getElementById("barcode-result").textContent =
+        "Impossible d'accéder à la caméra.";
+    }
+});
