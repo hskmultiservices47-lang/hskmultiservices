@@ -340,6 +340,13 @@ function commanderWhatsApp(id) {
                 class="close-modal">✕</button>
 
             <h2>🛒 Votre commande</h2>
+            ${produit.image ? `
+    <img src="${produit.image}"
+         alt="Photo du produit"
+         style="display:block; width:100%; max-width:220px;
+                max-height:180px; object-fit:contain;
+                margin:12px auto; border-radius:10px;">
+` : ""}
 
             <form id="form-commande">
 
