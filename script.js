@@ -434,7 +434,10 @@ function commanderWhatsApp(id) {
         ].includes(categorie)
             ? "224627442147"
             : "971526818823";
-
+        
+        const photo = produit.image
+    ? new URL(produit.image, window.location.href).href
+    : "";
         const message =
             "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
             "📦 Produit : " + produit.nom + "\n" +
