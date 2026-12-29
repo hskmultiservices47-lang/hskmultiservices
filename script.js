@@ -333,13 +333,16 @@ function commanderWhatsApp(id) {
     modal.style.display = "flex";
 
     modal.innerHTML = `
-        <div class="product-modal">
+        <div class="product-modal"
+             style="max-height:85vh; overflow-y:auto;">
+
             <button type="button" id="fermer-commande"
                 class="close-modal">✕</button>
 
             <h2>🛒 Votre commande</h2>
 
             <form id="form-commande">
+
                 <p>👤 Votre nom</p>
                 <input id="client-nom" required
                     placeholder="Entrez votre nom">
@@ -357,9 +360,18 @@ function commanderWhatsApp(id) {
                 <input id="quartier-autre" hidden
                     placeholder="Écrivez votre quartier">
 
+                <p>💬 Commentaire facultatif</p>
+                <textarea id="client-commentaire"
+                    rows="3"
+                    placeholder="Couleur, taille, livraison..."
+                    style="width:100%; padding:10px;
+                    border-radius:8px; resize:vertical;">
+                </textarea>
+
                 <button type="submit">
                     Commander sur WhatsApp
                 </button>
+
             </form>
         </div>
     `;
@@ -383,8 +395,10 @@ function commanderWhatsApp(id) {
         });
 
         quartier.add(new Option("Autre quartier", "autre"));
+
         autre.hidden = true;
         autre.required = false;
+        autre.value = "";
     });
 
     quartier.addEventListener("change", () => {
@@ -400,9 +414,14 @@ function commanderWhatsApp(id) {
         e.preventDefault();
 
         const nom = modal.querySelector("#client-nom").value.trim();
+
         const q = quartier.value === "autre"
             ? autre.value.trim()
             : quartier.value;
+
+        const commentaire = modal.querySelector(
+            "#client-commentaire"
+        ).value.trim();
 
         if (!nom || !q) return;
 
@@ -423,7 +442,8 @@ function commanderWhatsApp(id) {
             "📂 Catégorie : " + produit.categorie + "\n\n" +
             "👤 Nom : " + nom + "\n" +
             "🏙️ Ville : " + ville.value + "\n" +
-            "📍 Quartier : " + q;
+            "📍 Quartier : " + q + "\n" +
+            "💬 Commentaire : " + (commentaire || "Aucun");
 
         const lien = "https://wa.me/" + whatsapp +
             "?text=" + encodeURIComponent(message);
