@@ -367,6 +367,18 @@ function commanderWhatsApp(id) {
                 <input id="quartier-autre" hidden
                     placeholder="Écrivez votre quartier">
 
+                    <p>🔢 Quantité souhaitée</p>
+<input
+    type="number"
+    id="client-quantite"
+    min="1"
+    value="1"
+    required
+>
+<p id="prix-total">
+    Total : 0 FG
+</p>
+
                     <p>🎨 Couleur souhaitée</p>
 <select id="client-couleur" required>
     <option value="">Choisir une couleur</option>
@@ -412,6 +424,19 @@ function commanderWhatsApp(id) {
     `;
 
     document.body.appendChild(modal);
+    const quantite = modal.querySelector("#client-quantite");
+const total = modal.querySelector("#prix-total");
+
+function calculerTotal() {
+    const nombre = Math.max(1, Number(quantite.value) || 1);
+    const montant = produit.prix * nombre;
+
+    total.textContent = "Total : " +
+        montant.toLocaleString("fr-FR") + " FG";
+}
+
+quantite.addEventListener("input", calculerTotal);
+calculerTotal();
 
     const ville = modal.querySelector("#client-ville");
     const quartier = modal.querySelector("#client-quartier");
@@ -460,8 +485,13 @@ function commanderWhatsApp(id) {
         const couleur = modal.querySelector("#client-couleur").value;
 const taille = modal.querySelector("#client-taille").value;
 
-        if (!nom || !q) return;
+      if (!nom || !q) return;
 
+if (!Number.isInteger(Number(quantite.value)) ||
+    Number(quantite.value) < 1) {
+    alert("Veuillez choisir une quantité valide.");
+    return;
+}
         const categorie = produit.categorie.toLowerCase().trim();
 
         const whatsapp = [
@@ -480,7 +510,9 @@ const message =
     "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
     "📦 Produit : " + produit.nom + "\n" +
     "🖼️ Photo : " + (photo || "Non disponible") + "\n" +
-    "💰 Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
+  "💰 Prix unitaire : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
+"🔢 Quantité : " + quantite.value + "\n" +
+"💵 Total : " + (produit.prix * Number(quantite.value)).toLocaleString("fr-FR") + " FG\n" +
     "📂 Catégorie : " + produit.categorie + "\n\n" +
     "🎨 Couleur : " + couleur + "\n" +
 "📏 Taille : " + taille + "\n\n" +
