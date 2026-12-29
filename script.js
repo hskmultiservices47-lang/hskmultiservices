@@ -880,7 +880,7 @@ if (formulaireProduit) {
             alert("Connexion administrateur nécessaire.");
             return;
         }
-
+        const codeBarres = formulaireProduit.querySelector('[name="codeBarres"]')?.value.trim() || "";
         const nom = formulaireProduit.querySelector('[name="nom"]')?.value.trim();
         const prix = Number(formulaireProduit.querySelector('[name="prix"]')?.value);
         const categorie = formulaireProduit.querySelector('[name="categorie"]')?.value.trim();
@@ -895,10 +895,11 @@ if (formulaireProduit) {
         }
 
         try {
-            await addDoc(collection(db, "produits"), {
-                nom,
-                prix,
-                categorie,
+           await addDoc(collection(db, "produits"), {
+    codeBarres,
+    nom,
+    prix,
+    categorie,
                 image: image || "",
                 description: description || "",
                 dateCreation: new Date()
@@ -1290,6 +1291,7 @@ if (boutonScanner && boutonArreter) {
 
                     scanEnCours = false;
                     champCode.value = code;
+                    await rechercherProduitHSK(code);
 
                     resultatScan.textContent =
                         "✅ Code-barres détecté : " + code;
@@ -1316,4 +1318,53 @@ if (boutonScanner && boutonArreter) {
     });
 
     boutonArreter.addEventListener("click", arreterScannerHSK);
+}
+
+// ==========================================
+// RECHERCHE AUTOMATIQUE DU PRODUIT
+// ==========================================
+
+async function rechercherProduitHSK(code) {
+
+    const resultat = document.getElementById("scan-result");
+
+    resultat.textContent = "🔍 Recherche du produit...";
+
+    try {
+        const reponse = await fetch(
+            "https://world.openfoodfacts.org/api/v2/product/" +
+            encodeURIComponent(code) +
+            ".json?fields=product_name,brands,image_front_url"
+        );
+
+        if (!reponse.ok) {
+            throw new Error("Erreur de connexion");
+        }
+
+        const donnees = await reponse.json();
+
+        if (donnees.status !== 1 || !donnees.product) {
+            resultat.textContent =
+                "Produit non trouvé. Remplis les informations manuellement.";
+            return;
+        }
+
+        const produit = donnees.product;
+
+        document.getElementById("product-name").value =
+            produit.product_name || "";
+
+        document.getElementById("product-image").value =
+            produit.image_front_url || "";
+
+        document.getElementById("product-description").value =
+            produit.brands ? "Marque : " + produit.brands : "";
+
+        resultat.textContent =
+            "✅ Produit reconnu ! Vérifie les informations et ajoute le prix.";
+
+    } catch (erreur) {
+        resultat.textContent =
+            "❌ Recherche impossible. Remplis les champs manuellement.";
+    }
 }
