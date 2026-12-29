@@ -1242,7 +1242,6 @@ const boutonArreter = document.getElementById("stop-scan-button");
 const champCode = document.getElementById("product-barcode");
 const resultatScan = document.getElementById("scan-result");
 
-let scannerHSK = null;
 let scanEnCours = false;
 
 async function arreterScannerHSK() {
