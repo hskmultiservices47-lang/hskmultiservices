@@ -1364,3 +1364,51 @@ html.dark-mode .section-title {
     background: #123b63;
     transform: translateY(-4px);
 }
+
+/* ===== CORRECTION DU MODE SOMBRE ===== */
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
+html.dark-mode body {
+  background: #142438;
+  color: #ffffff;
+}
+
+html.dark-mode header {
+  background: #1c3048;
+}
+
+html.dark-mode nav a,
+html.dark-mode .logo {
+  color: #ffffff;
+}
+
+html.dark-mode .light,
+html.dark-mode .contact {
+  background: #1c3048;
+}
+
+html.dark-mode .section-title,
+html.dark-mode .contact h2,
+html.dark-mode .contact p,
+html.dark-mode .intro {
+  color: #ffffff;
+}
+
+html.dark-mode .product-card,
+html.dark-mode .card,
+html.dark-mode .product-modal {
+  background: #243b55;
+  color: #ffffff;
+}
+
+html.dark-mode .product-card h3,
+html.dark-mode .product-card p,
+html.dark-mode .card h3,
+html.dark-mode .card p,
+html.dark-mode .product-modal h2,
+html.dark-mode .product-modal p {
+  color: #ffffff;
+}
