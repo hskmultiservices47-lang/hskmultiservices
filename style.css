@@ -1412,3 +1412,27 @@ html.dark-mode .product-modal h2,
 html.dark-mode .product-modal p {
   color: #ffffff;
 }
+/* CORRECTION DU TEXTE EN MODE SOMBRE */
+
+html.dark-mode nav a,
+html.dark-mode .logo,
+html.dark-mode .section-title,
+html.dark-mode .intro,
+html.dark-mode .card h3,
+html.dark-mode .card p,
+html.dark-mode .product-card h3,
+html.dark-mode .product-card p,
+html.dark-mode .contact h2,
+html.dark-mode .contact p {
+    color: #ffffff;
+}
+
+html.dark-mode .product-modal {
+    background-color: #252525;
+    color: #ffffff;
+}
+
+html.dark-mode .product-modal h2,
+html.dark-mode .product-modal p {
+    color: #ffffff;
+}
