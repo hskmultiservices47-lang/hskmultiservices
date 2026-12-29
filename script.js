@@ -435,22 +435,23 @@ function commanderWhatsApp(id) {
             ? "224627442147"
             : "971526818823";
         
-        const photo = produit.image
+       const photo = produit.image
     ? new URL(produit.image, window.location.href).href
     : "";
-        const message =
-            "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
-            "📦 Produit : " + produit.nom + "\n" +
-            "💰 Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
-            "📂 Catégorie : " + produit.categorie + "\n\n" +
-            "👤 Nom : " + nom + "\n" +
-            "🏙️ Ville : " + ville.value + "\n" +
-            "📍 Quartier : " + q + "\n" +
-            "💬 Commentaire : " + (commentaire || "Aucun");
 
-        const lien = "https://wa.me/" + whatsapp +
-            "?text=" + encodeURIComponent(message);
+const message =
+    "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
+    "📦 Produit : " + produit.nom + "\n" +
+    "🖼️ Photo : " + (photo || "Non disponible") + "\n" +
+    "💰 Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
+    "📂 Catégorie : " + produit.categorie + "\n\n" +
+    "👤 Nom : " + nom + "\n" +
+    "🏙️ Ville : " + ville.value + "\n" +
+    "📍 Quartier : " + q + "\n" +
+    "💬 Commentaire : " + (commentaire || "Aucun");
 
+const lien = "https://wa.me/" + whatsapp +
+    "?text=" + encodeURIComponent(message);
         if (confirm(
     "Votre commande est prête !\n\n" +
     "Voulez-vous continuer sur WhatsApp ?"
