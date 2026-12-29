@@ -367,6 +367,34 @@ function commanderWhatsApp(id) {
                 <input id="quartier-autre" hidden
                     placeholder="Écrivez votre quartier">
 
+                    <p>🎨 Couleur souhaitée</p>
+<select id="client-couleur" required>
+    <option value="">Choisir une couleur</option>
+    <option>Noir</option>
+    <option>Blanc</option>
+    <option>Rouge</option>
+    <option>Bleu</option>
+    <option>Vert</option>
+    <option>Jaune</option>
+    <option>Gris</option>
+    <option>Autre</option>
+    <option>Non applicable</option>
+</select>
+
+<p>📏 Taille souhaitée</p>
+<select id="client-taille" required>
+    <option value="">Choisir une taille</option>
+    <option>XS</option>
+    <option>S</option>
+    <option>M</option>
+    <option>L</option>
+    <option>XL</option>
+    <option>XXL</option>
+    <option>XXXL</option>
+    <option>Autre</option>
+    <option>Non applicable</option>
+</select>
+
                 <p>💬 Commentaire facultatif</p>
                 <textarea id="client-commentaire"
                     rows="3"
@@ -429,6 +457,8 @@ function commanderWhatsApp(id) {
         const commentaire = modal.querySelector(
             "#client-commentaire"
         ).value.trim();
+        const couleur = modal.querySelector("#client-couleur").value;
+const taille = modal.querySelector("#client-taille").value;
 
         if (!nom || !q) return;
 
@@ -452,6 +482,8 @@ const message =
     "🖼️ Photo : " + (photo || "Non disponible") + "\n" +
     "💰 Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
     "📂 Catégorie : " + produit.categorie + "\n\n" +
+    "🎨 Couleur : " + couleur + "\n" +
+"📏 Taille : " + taille + "\n\n" +
     "👤 Nom : " + nom + "\n" +
     "🏙️ Ville : " + ville.value + "\n" +
     "📍 Quartier : " + q + "\n" +
