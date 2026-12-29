@@ -1368,3 +1368,4 @@ async function rechercherProduitHSK(code) {
             "❌ Recherche impossible. Remplis les champs manuellement.";
     }
 }
+console.log("HSK : script chargé");
