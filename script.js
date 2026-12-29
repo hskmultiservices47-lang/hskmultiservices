@@ -283,29 +283,153 @@ function commanderWhatsApp(id) {
 
     if (!produit) return;
 
-    const categorie = produit.categorie.toLowerCase().trim();
+    const ancienne = document.getElementById("commande-client");
+    if (ancienne) ancienne.remove();
 
-    const whatsapp = [
-        "électronique",
-        "electronique",
-        "téléphones",
-        "telephones",
-        "ordinateurs",
-        "accessoires"
-    ].includes(categorie)
-        ? "224627442147"
-        : "971526818823";
+    const villes = {
+        "Conakry": [
+            "Kaloum", "Dixinn", "Matam", "Ratoma",
+            "Matoto", "Gbessia", "Sangoyah",
+            "Kagbelen", "Lambanyi"
+        ],
+        "Kindia": [],
+        "Labé": [],
+        "Mamou": [],
+        "Kankan": [],
+        "Faranah": [],
+        "Boké": [],
+        "N'Zérékoré": [],
+        "Coyah": [],
+        "Dubréka": [],
+        "Boffa": [],
+        "Fria": [],
+        "Gaoual": [],
+        "Koundara": [],
+        "Dinguiraye": [],
+        "Dabola": [],
+        "Kouroussa": [],
+        "Kérouané": [],
+        "Mandiana": [],
+        "Siguiri": [],
+        "Kissidougou": [],
+        "Guéckédou": [],
+        "Macenta": [],
+        "Beyla": [],
+        "Lola": [],
+        "Yomou": [],
+        "Koubia": [],
+        "Lélouma": [],
+        "Mali": [],
+        "Tougué": [],
+        "Dalaba": [],
+        "Pita": [],
+        "Télimélé": [],
+        "Autre ville": []
+    };
 
-    const message =
-        "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
-        produit.nom + "\n" +
-        "Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
-        "Catégorie : " + produit.categorie;
+    const modal = document.createElement("div");
+    modal.id = "commande-client";
+    modal.className = "product-modal-overlay";
+    modal.style.display = "flex";
 
-    const lien = "https://wa.me/" + whatsapp +
-        "?text=" + encodeURIComponent(message);
+    modal.innerHTML = `
+        <div class="product-modal">
+            <button type="button" id="fermer-commande"
+                class="close-modal">✕</button>
 
-    window.open(lien, "_blank");
+            <h2>🛒 Votre commande</h2>
+
+            <form id="form-commande">
+                <p>👤 Votre nom</p>
+                <input id="client-nom" required
+                    placeholder="Entrez votre nom">
+
+                <p>🏙️ Votre ville</p>
+                <select id="client-ville" required>
+                    <option value="">Choisir une ville</option>
+                </select>
+
+                <p>📍 Votre quartier</p>
+                <select id="client-quartier" required>
+                    <option value="">Choisir un quartier</option>
+                </select>
+
+                <input id="quartier-autre" hidden
+                    placeholder="Écrivez votre quartier">
+
+                <button type="submit">
+                    Commander sur WhatsApp
+                </button>
+            </form>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const ville = modal.querySelector("#client-ville");
+    const quartier = modal.querySelector("#client-quartier");
+    const autre = modal.querySelector("#quartier-autre");
+
+    Object.keys(villes).forEach(v => {
+        ville.add(new Option(v, v));
+    });
+
+    ville.addEventListener("change", () => {
+        quartier.innerHTML =
+            '<option value="">Choisir un quartier</option>';
+
+        (villes[ville.value] || []).forEach(q => {
+            quartier.add(new Option(q, q));
+        });
+
+        quartier.add(new Option("Autre quartier", "autre"));
+        autre.hidden = true;
+        autre.required = false;
+    });
+
+    quartier.addEventListener("change", () => {
+        autre.hidden = quartier.value !== "autre";
+        autre.required = quartier.value === "autre";
+    });
+
+    modal.querySelector("#fermer-commande").onclick = () => {
+        modal.remove();
+    };
+
+    modal.querySelector("#form-commande").onsubmit = e => {
+        e.preventDefault();
+
+        const nom = modal.querySelector("#client-nom").value.trim();
+        const q = quartier.value === "autre"
+            ? autre.value.trim()
+            : quartier.value;
+
+        if (!nom || !q) return;
+
+        const categorie = produit.categorie.toLowerCase().trim();
+
+        const whatsapp = [
+            "électronique", "electronique",
+            "téléphones", "telephones",
+            "ordinateurs", "accessoires"
+        ].includes(categorie)
+            ? "224627442147"
+            : "971526818823";
+
+        const message =
+            "Bonjour HSK MULTISERVICES, je souhaite commander :\n\n" +
+            "📦 Produit : " + produit.nom + "\n" +
+            "💰 Prix : " + produit.prix.toLocaleString("fr-FR") + " FG\n" +
+            "📂 Catégorie : " + produit.categorie + "\n\n" +
+            "👤 Nom : " + nom + "\n" +
+            "🏙️ Ville : " + ville.value + "\n" +
+            "📍 Quartier : " + q;
+
+        const lien = "https://wa.me/" + whatsapp +
+            "?text=" + encodeURIComponent(message);
+
+        window.location.href = lien;
+    };
 }
 
 window.commanderWhatsApp = commanderWhatsApp;
