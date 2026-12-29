@@ -1436,3 +1436,74 @@ html.dark-mode .product-modal h2,
 html.dark-mode .product-modal p {
     color: #ffffff;
 }
+
+/* Fenêtre de commande HSK MULTISERVICES */
+
+#commande-client {
+    background: rgba(20, 36, 56, 0.75);
+    padding: 15px;
+}
+
+#commande-client .product-modal {
+    background: #ffffff;
+    color: #142438;
+    border-radius: 22px;
+    padding: 25px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+#commande-client h2 {
+    color: #123b63;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#commande-client p {
+    font-weight: 600;
+    margin: 14px 0 6px;
+    color: #123b63;
+}
+
+#commande-client input,
+#commande-client select,
+#commande-client textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f4f8fc;
+    color: #142438;
+    font-size: 16px;
+}
+
+#commande-client #prix-total {
+    background: #e8f3ff;
+    color: #123b63;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#commande-client button[type="submit"] {
+    width: 100%;
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#commande-client button[type="submit"]:hover {
+    background: #1da851;
+}
