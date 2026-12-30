@@ -1375,11 +1375,9 @@ document.getElementById("scan-barcode")
           }
         }
       );
+// HSK VISUAL SEARCH - Reconnaissance photo
 
-    } catch (erreur) {
-      console.error("Erreur du scanner :", erreur);
+const champPhotoHSK = document.getElementById("hsk-photo-search");
+const resultatPhotoHSK = document.getElementById("hsk-photo-result");
 
-      resultat.textContent =
-        "❌ Impossible d'ouvrir la caméra.";
-    }
-});
+console.log("HSK Visual Search prêt !");
