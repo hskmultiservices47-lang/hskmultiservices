@@ -1416,20 +1416,22 @@ champPhotoHSK?.addEventListener("change", async () => {
             "🔍 Analyse de ta photo en cours...";
 
         const imageURL = URL.createObjectURL(fichier);
-
-        const resultats = await hskModeleImage(imageURL, [
-            "smartphone",
-            "laptop computer",
-            "shirt",
-            "dress",
-            "shoes",
-            "handbag",
-            "watch",
-            "headphones",
-            "perfume bottle",
-            "other consumer product"
-        ]);
-
+const resultats = await hskModeleImage(imageURL, [
+    "smartphone",
+    "laptop computer",
+    "shirt",
+    "dress",
+    "shoes",
+    "handbag",
+    "watch",
+    "headphones",
+    "perfume bottle",
+    "book",
+    "Chinese language textbook",
+    "school textbook",
+    "notebook",
+    "other consumer product"
+]);
         URL.revokeObjectURL(imageURL);
 
        const meilleurResultat = resultats[0];
@@ -1445,6 +1447,10 @@ const nomsProduits = {
     "watch": "Montre",
     "headphones": "Casque audio",
     "perfume bottle": "Parfum",
+    "book": "Livre",
+"Chinese language textbook": "Manuel de chinois",
+"school textbook": "Livre scolaire",
+"notebook": "Cahier",
     "other consumer product": "Autre produit"
 };
 
