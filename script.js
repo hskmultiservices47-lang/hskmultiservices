@@ -540,9 +540,10 @@ function normaliserProduit
 (documentFirebase) {
     const donnees = documentFirebase.data();
 
-    return {
-        id: documentFirebase.id,
-        nom: donnees.nom || donnees.name || donnees.titre || "Produit sans nom",
+return {
+    id: documentFirebase.id,
+    codeBarres: donnees.codeBarres || "",
+    nom: donnees.nom || donnees.name || donnees.titre || "Produit sans nom",
         prix: Number(donnees.prix || donnees.price || 0),
         categorie: donnees.categorie || donnees.category || "Autres",
         image: donnees.image || donnees.photo || "",
@@ -1241,11 +1242,40 @@ if (selectLangue) {
 async function rechercherProduitHSK(code) {
     console.log("Recherche HSK lancée :", code);
 
-const resultat = document.getElementById("barcode-result");
+    const resultat = document.getElementById("barcode-result");
 
-    resultat.textContent = "🔍 Recherche du produit...";
+    resultat.textContent = "🔍 Recherche dans la boutique HSK...";
 
     try {
+        // 1. RECHERCHE DANS FIREBASE
+        const rechercheFirebase = query(
+            collection(db, "produits"),
+            where("codeBarres", "==", String(code).trim())
+        );
+
+        const produitsFirebase = await getDocs(rechercheFirebase);
+
+        if (!produitsFirebase.empty) {
+            const produit = normaliserProduit(
+                produitsFirebase.docs[0]
+            );
+
+            document.getElementById("product-name").value = produit.nom;
+            document.getElementById("product-price").value = produit.prix;
+            document.getElementById("product-image").value = produit.image;
+            document.getElementById("product-description").value =
+                produit.description;
+
+            resultat.textContent =
+                "✅ Produit retrouvé dans ta boutique HSK !";
+
+            return;
+        }
+
+        // 2. SI ABSENT, RECHERCHE DANS OPEN FOOD FACTS
+        resultat.textContent =
+            "🔍 Produit absent de HSK. Recherche sur Open Food Facts...";
+
         const reponse = await fetch(
             "https://world.openfoodfacts.org/api/v2/product/" +
             encodeURIComponent(code) +
@@ -1253,20 +1283,20 @@ const resultat = document.getElementById("barcode-result");
         );
 
         if (reponse.status === 404) {
-    resultat.textContent =
-        "⚠️ Produit non trouvé dans la base de données. Remplis les informations manuellement.";
-    return;
-}
+            resultat.textContent =
+                "⚠️ Produit non trouvé. Remplis les informations manuellement.";
+            return;
+        }
 
-if (!reponse.ok) {
-    throw new Error("Erreur de connexion au serveur");
-}
+        if (!reponse.ok) {
+            throw new Error("Erreur de connexion au serveur");
+        }
 
         const donnees = await reponse.json();
 
         if (donnees.status !== 1 || !donnees.product) {
             resultat.textContent =
-                "Produit non trouvé. Remplis les informations manuellement.";
+                "⚠️ Produit non trouvé. Remplis les informations manuellement.";
             return;
         }
 
@@ -1282,16 +1312,15 @@ if (!reponse.ok) {
             produit.brands ? "Marque : " + produit.brands : "";
 
         resultat.textContent =
-            "✅ Produit reconnu ! Vérifie les informations et ajoute le prix.";
+            "✅ Produit trouvé sur Open Food Facts ! Vérifie les informations.";
 
-    } catch (erreur) { 
+    } catch (erreur) {
         console.error("Erreur recherche produit :", erreur);
+
         resultat.textContent =
-            
-            "❌ Recherche impossible. Remplis les champs manuellement.";
+            "❌ Recherche impossible. Vérifie ta connexion Internet.";
     }
 }
-console.log("HSK : script chargé");
 let scannerHSK = null;
 
 
