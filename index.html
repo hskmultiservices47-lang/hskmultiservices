@@ -513,13 +513,34 @@
     <option value="Promotion">Promotion</option>
   </select>
 
-  <input
-    id="product-category"
-    name="categorie"
-    type="text"
-    placeholder="Catégorie"
-    required
-  >
+  <label for="product-category">Catégorie principale</label>
+
+<select id="product-category" name="categorie" required>
+    <option value="">Choisir une catégorie</option>
+    <option value="Téléphones">📱 Téléphones</option>
+    <option value="Informatique">💻 Informatique</option>
+    <option value="Électronique">🔌 Électronique</option>
+    <option value="Vêtements">👔 Vêtements</option>
+    <option value="Chaussures">👟 Chaussures</option>
+    <option value="Sacs et accessoires">👜 Sacs et accessoires</option>
+    <option value="Beauté">💄 Beauté</option>
+    <option value="Maison">🏠 Maison</option>
+    <option value="Cuisine">🍳 Cuisine</option>
+    <option value="Livres et fournitures">📚 Livres et fournitures</option>
+    <option value="Sport">⚽ Sport</option>
+    <option value="Automobile">🚗 Automobile</option>
+    <option value="Jouets et enfants">🧸 Jouets et enfants</option>
+    <option value="Autres">📦 Autres</option>
+</select>
+
+<label for="product-subcategory">Sous-catégorie</label>
+
+<select id="product-subcategory" name="sousCategorie" required>
+    <option value="">Choisir une sous-catégorie</option>
+</select>
+
+<textarea
+    id="product-description"
 
   <textarea
     id="product-description"
