@@ -1296,7 +1296,10 @@ document.getElementById("scan-barcode")
     try {
       await scannerHSK.start(
         { facingMode: "environment" },
-        { fps: 10 },
+        {
+  fps: 15,
+  qrbox: { width: 250, height: 120 }
+},
         async (code) => {
           await scannerHSK.stop();
           scannerHSK.clear();
