@@ -1301,6 +1301,8 @@ document.getElementById("scan-barcode")
   qrbox: { width: 250, height: 120 }
 },
         async (code) => {
+            document.getElementById("barcode-result").textContent =
+  "Code détecté : " + code;
           await scannerHSK.stop();
           scannerHSK.clear();
           lecteur.style.display = "none";
