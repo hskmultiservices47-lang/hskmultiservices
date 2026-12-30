@@ -1252,9 +1252,15 @@ const resultat = document.getElementById("barcode-result");
             ".json?fields=product_name,brands,image_front_url"
         );
 
-        if (!reponse.ok) {
-            throw new Error("Erreur de connexion");
-        }
+        if (reponse.status === 404) {
+    resultat.textContent =
+        "⚠️ Produit non trouvé dans la base de données. Remplis les informations manuellement.";
+    return;
+}
+
+if (!reponse.ok) {
+    throw new Error("Erreur de connexion au serveur");
+}
 
         const donnees = await reponse.json();
 
