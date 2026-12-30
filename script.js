@@ -1550,19 +1550,23 @@ const sousCategoriesHSK = {
 const categorieHSK = document.getElementById("product-category");
 const sousCategorieHSK = document.getElementById("product-subcategory");
 
-if (categorieHSK && sousCategorieHSK) {
-    categorieHSK.addEventListener("change", function () {
+function remplirSousCategoriesHSK() {
+    if (!categorieHSK || !sousCategorieHSK) return;
 
-        sousCategorieHSK.innerHTML =
-            '<option value="">Choisir une sous-catégorie</option>';
+    sousCategorieHSK.innerHTML =
+        '<option value="">Choisir une sous-catégorie</option>';
 
-        const choix = sousCategoriesHSK[this.value] || [];
+    const choix = sousCategoriesHSK[categorieHSK.value] || [];
 
-        choix.forEach(function (nom) {
-            const option = document.createElement("option");
-            option.value = nom;
-            option.textContent = nom;
-            sousCategorieHSK.appendChild(option);
-        });
+    choix.forEach(function (nom) {
+        const option = document.createElement("option");
+        option.value = nom;
+        option.textContent = nom;
+        sousCategorieHSK.appendChild(option);
     });
+}
+
+if (categorieHSK && sousCategorieHSK) {
+    categorieHSK.addEventListener("change", remplirSousCategoriesHSK);
+    remplirSousCategoriesHSK();
 }
