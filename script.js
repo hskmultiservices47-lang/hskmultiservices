@@ -1323,9 +1323,6 @@ async function rechercherProduitHSK(code) {
 }
 let scannerHSK = null;
 
-
-let scannerHSK = null;
-
 document.getElementById("scan-barcode")
   ?.addEventListener("click", async () => {
 
