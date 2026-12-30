@@ -1324,6 +1324,8 @@ async function rechercherProduitHSK(code) {
 let scannerHSK = null;
 
 
+let scannerHSK = null;
+
 document.getElementById("scan-barcode")
   ?.addEventListener("click", async () => {
 
@@ -1375,14 +1377,23 @@ document.getElementById("scan-barcode")
           }
         }
       );
+
+    } catch (erreur) {
+      console.error("Erreur du scanner :", erreur);
+      resultat.textContent =
+        "❌ Impossible d'ouvrir la caméra.";
+    }
+  });
+
 // HSK VISUAL SEARCH - Reconnaissance photo
 
 const champPhotoHSK = document.getElementById("hsk-photo-search");
 const resultatPhotoHSK = document.getElementById("hsk-photo-result");
 
 console.log("HSK Visual Search prêt !");
-        if (typeof window.HSKImagePipeline === "function") {
-    console.log("✅ Moteur IA HSK chargé !");
+
+if (typeof window.HSKImagePipeline === "function") {
+  console.log("✅ Moteur IA HSK chargé !");
 } else {
-    console.warn("⚠️ Moteur IA HSK pas encore disponible.");
+  console.warn("⚠️ Moteur IA HSK pas encore disponible.");
 }
