@@ -1315,7 +1315,8 @@ scannerHSK = new Html5Qrcode("barcode-reader", {
           scannerHSK.clear();
           lecteur.style.display = "none";
 
-          await rechercherProduitHSK(code);
+         console.log("Code scanné :", code);
+await rechercherProduitHSK(code);
         }
       );
     } catch (erreur) {
