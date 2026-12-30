@@ -546,6 +546,7 @@ return {
     nom: donnees.nom || donnees.name || donnees.titre || "Produit sans nom",
         prix: Number(donnees.prix || donnees.price || 0),
         categorie: donnees.categorie || donnees.category || "Autres",
+    sousCategorie: donnees.sousCategorie || "",
         image: donnees.image || donnees.photo || "",
         description: donnees.description || "",
         badge: donnees.badge || "",
@@ -889,18 +890,20 @@ if (formulaireProduit) {
         const description = formulaireProduit.querySelector('[name="description"]')?.value.trim();
 
         const message = document.getElementById("product-message");
+        const sousCategorie = document.getElementById("product-subcategory").value;
 
-        if (!nom || !categorie || !Number.isFinite(prix) || prix < 0) {
+        if (!nom || !categorie || !sousCategorie || !Number.isFinite(prix) || prix < 0) {
             if (message) message.textContent = "Veuillez remplir correctement les champs obligatoires.";
             return;
         }
 
-        try {
-           await addDoc(collection(db, "produits"), {
-    codeBarres,
-    nom,
-    prix,
-    categorie,
+       try {
+    await addDoc(collection(db, "produits"), {
+        codeBarres,
+        nom,
+        prix,
+        categorie,
+        sousCategorie,
                 image: image || "",
                 description: description || "",
                 dateCreation: new Date()
@@ -1476,3 +1479,90 @@ resultatPhotoHSK.textContent =
             "❌ Impossible d'analyser cette photo.";
     }
 });
+
+// ==========================================
+// HSK - SOUS-CATÉGORIES AUTOMATIQUES
+// ==========================================
+
+const sousCategoriesHSK = {
+    "Téléphones": [
+        "iPhone", "Samsung", "Xiaomi", "Huawei", "Autres"
+    ],
+
+    "Informatique": [
+        "Ordinateurs portables", "Ordinateurs de bureau",
+        "Tablettes", "Imprimantes", "Autres"
+    ],
+
+    "Électronique": [
+        "Télévisions", "Casques audio", "Chargeurs",
+        "Enceintes", "Accessoires", "Autres"
+    ],
+
+    "Vêtements": [
+        "Homme", "Femme", "Enfant", "Autres"
+    ],
+
+    "Chaussures": [
+        "Homme", "Femme", "Enfant", "Autres"
+    ],
+
+    "Sacs et accessoires": [
+        "Sacs à main", "Sacs à dos", "Montres",
+        "Bijoux", "Autres"
+    ],
+
+    "Beauté": [
+        "Parfums", "Maquillage", "Soins", "Autres"
+    ],
+
+    "Maison": [
+        "Meubles", "Décoration", "Literie", "Autres"
+    ],
+
+    "Cuisine": [
+        "Ustensiles", "Appareils de cuisine", "Autres"
+    ],
+
+    "Livres et fournitures": [
+        "HSK 1", "HSK 2", "HSK 3",
+        "HSK 4", "HSK 5", "HSK 6",
+        "Romans", "Cahiers", "Autres"
+    ],
+
+    "Sport": [
+        "Équipements", "Vêtements de sport", "Autres"
+    ],
+
+    "Automobile": [
+        "Pièces détachées", "Accessoires", "Autres"
+    ],
+
+    "Jouets et enfants": [
+        "Jouets", "Vêtements enfants", "Autres"
+    ],
+
+    "Autres": [
+        "Divers"
+    ]
+};
+
+const categorieHSK = document.getElementById("product-category");
+const sousCategorieHSK = document.getElementById("product-subcategory");
+
+if (categorieHSK && sousCategorieHSK) {
+    categorieHSK.addEventListener("change", function () {
+
+        sousCategorieHSK.innerHTML =
+            '<option value="">Choisir une sous-catégorie</option>';
+
+        const choix = sousCategoriesHSK[this.value] || [];
+
+        choix.forEach(function (nom) {
+            const option = document.createElement("option");
+            option.value = nom;
+            option.textContent = nom;
+            sousCategorieHSK.appendChild(option);
+        });
+    });
+}
