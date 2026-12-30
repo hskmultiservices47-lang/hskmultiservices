@@ -560,6 +560,10 @@
 </section>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
+<script type="module">
+  import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers";
+
+  window.HSKImagePipeline = pipeline;
+</script>
+
 <script type="module" src="script.js"></script>
-</body>
-</html>
