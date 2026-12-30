@@ -1288,48 +1288,63 @@ const resultat = document.getElementById("barcode-result");
 console.log("HSK : script chargé");
 let scannerHSK = null;
 
+
 document.getElementById("scan-barcode")
   ?.addEventListener("click", async () => {
 
     const lecteur = document.getElementById("barcode-reader");
+    const resultat = document.getElementById("barcode-result");
+
+    if (!lecteur || !resultat) {
+      console.error("Éléments HTML du scanner introuvables.");
+      return;
+    }
+
+    resultat.textContent = "📷 Ouverture de la caméra...";
     lecteur.style.display = "block";
 
-scannerHSK = new Html5Qrcode("barcode-reader", {
-  formatsToSupport: [
-    Html5QrcodeSupportedFormats.EAN_13,
-    Html5QrcodeSupportedFormats.EAN_8,
-    Html5QrcodeSupportedFormats.UPC_A,
-    Html5QrcodeSupportedFormats.UPC_E,
-    Html5QrcodeSupportedFormats.QR_CODE
-  ]
-});
-
     try {
+      scannerHSK = new Html5Qrcode("barcode-reader", {
+        formatsToSupport: [
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E,
+          Html5QrcodeSupportedFormats.QR_CODE
+        ]
+      });
+
       await scannerHSK.start(
         { facingMode: "environment" },
         {
-  fps: 15,
-  qrbox: { width: 250, height: 120 }
-},
+          fps: 15,
+          qrbox: { width: 250, height: 120 }
+        },
         async (code) => {
-            document.getElementById("barcode-result").textContent =
-  "Code détecté : " + code;
-          await scannerHSK.stop();
-          scannerHSK.clear();
-          lecteur.style.display = "none";
 
-       console.log("Code scanné :", code);
+          resultat.textContent = "✅ Code détecté : " + code;
 
-console.log(
-  "Fonction disponible :",
-  typeof rechercherProduitHSK
-);
+          try {
+            await scannerHSK.stop();
+            scannerHSK.clear();
+            lecteur.style.display = "none";
 
-await rechercherProduitHSK(code);
+            console.log("Code scanné :", code);
+
+            await rechercherProduitHSK(code);
+
+          } catch (erreur) {
+            console.error("Erreur après détection :", erreur);
+            resultat.textContent =
+              "❌ Erreur pendant la recherche du produit.";
+          }
         }
       );
+
     } catch (erreur) {
-      document.getElementById("barcode-result").textContent =
-        "Impossible d'accéder à la caméra.";
+      console.error("Erreur du scanner :", erreur);
+
+      resultat.textContent =
+        "❌ Impossible d'ouvrir la caméra.";
     }
 });
