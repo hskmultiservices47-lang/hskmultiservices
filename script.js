@@ -1239,6 +1239,7 @@ if (selectLangue) {
 // ==========================================
 
 async function rechercherProduitHSK(code) {
+    console.log("Recherche HSK lancée :", code);
 
 const resultat = document.getElementById("barcode-result");
 
