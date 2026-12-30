@@ -1240,7 +1240,7 @@ if (selectLangue) {
 
 async function rechercherProduitHSK(code) {
 
-    const resultat = document.getElementById("scan-result");
+const resultat = document.getElementById("barcode-result");
 
     resultat.textContent = "🔍 Recherche du produit...";
 
