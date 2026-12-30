@@ -1394,3 +1394,57 @@ if (typeof window.HSKImagePipeline === "function") {
 } else {
   console.warn("⚠️ Moteur IA HSK pas encore disponible.");
 }
+let hskModeleImage = null;
+
+champPhotoHSK?.addEventListener("change", async () => {
+    const fichier = champPhotoHSK.files[0];
+
+    if (!fichier) return;
+
+    try {
+        resultatPhotoHSK.textContent =
+            "⏳ Chargement du moteur de reconnaissance...";
+
+        if (!hskModeleImage) {
+            hskModeleImage = await window.HSKImagePipeline(
+                "zero-shot-image-classification",
+                "Xenova/clip-vit-base-patch32"
+            );
+        }
+
+        resultatPhotoHSK.textContent =
+            "🔍 Analyse de ta photo en cours...";
+
+        const imageURL = URL.createObjectURL(fichier);
+
+        const resultats = await hskModeleImage(imageURL, [
+            "smartphone",
+            "laptop computer",
+            "shirt",
+            "dress",
+            "shoes",
+            "handbag",
+            "watch",
+            "headphones",
+            "perfume bottle",
+            "other consumer product"
+        ]);
+
+        URL.revokeObjectURL(imageURL);
+
+        const meilleurResultat = resultats[0];
+
+        resultatPhotoHSK.textContent =
+            "✅ Produit reconnu : " +
+            meilleurResultat.label +
+            " (" +
+            (meilleurResultat.score * 100).toFixed(1) +
+            "% de confiance)";
+
+    } catch (erreur) {
+        console.error("Erreur HSK Visual Search :", erreur);
+
+        resultatPhotoHSK.textContent =
+            "❌ Impossible d'analyser cette photo.";
+    }
+});
