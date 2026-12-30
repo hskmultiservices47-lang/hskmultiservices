@@ -1465,6 +1465,8 @@ const nomReconnu =
 document.getElementById("product-name").value = nomReconnu;
 
 document.getElementById("product-category").value = nomReconnu;
+document.getElementById("product-category")
+    .dispatchEvent(new Event("change"));
 
 // Afficher le résultat
 resultatPhotoHSK.textContent =
