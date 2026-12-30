@@ -1432,16 +1432,38 @@ champPhotoHSK?.addEventListener("change", async () => {
 
         URL.revokeObjectURL(imageURL);
 
-        const meilleurResultat = resultats[0];
+       const meilleurResultat = resultats[0];
 
-        resultatPhotoHSK.textContent =
-            "✅ Produit reconnu : " +
-            meilleurResultat.label +
-            " (" +
-            (meilleurResultat.score * 100).toFixed(1) +
-            "% de confiance)";
+// Traduction des catégories en français
+const nomsProduits = {
+    "smartphone": "Smartphone",
+    "laptop computer": "Ordinateur portable",
+    "shirt": "Chemise",
+    "dress": "Robe",
+    "shoes": "Chaussures",
+    "handbag": "Sac à main",
+    "watch": "Montre",
+    "headphones": "Casque audio",
+    "perfume bottle": "Parfum",
+    "other consumer product": "Autre produit"
+};
 
-    } catch (erreur) {
+const nomReconnu =
+    nomsProduits[meilleurResultat.label] ||
+    meilleurResultat.label;
+
+// Remplir automatiquement le formulaire
+document.getElementById("product-name").value = nomReconnu;
+
+document.getElementById("product-category").value = nomReconnu;
+
+// Afficher le résultat
+resultatPhotoHSK.textContent =
+    "✅ Nom proposé : " + nomReconnu +
+    " (" +
+    (meilleurResultat.score * 100).toFixed(1) +
+    "% de confiance). Vérifie le résultat.";
+            } catch (erreur) {
         console.error("Erreur HSK Visual Search :", erreur);
 
         resultatPhotoHSK.textContent =
