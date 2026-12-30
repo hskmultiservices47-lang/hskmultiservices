@@ -1277,8 +1277,10 @@ const resultat = document.getElementById("barcode-result");
         resultat.textContent =
             "✅ Produit reconnu ! Vérifie les informations et ajoute le prix.";
 
-    } catch (erreur) {
+    } catch (erreur) { 
+        console.error("Erreur recherche produit :", erreur);
         resultat.textContent =
+            
             "❌ Recherche impossible. Remplis les champs manuellement.";
     }
 }
