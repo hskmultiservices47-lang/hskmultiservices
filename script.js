@@ -1465,7 +1465,7 @@ const classementHSK = {
     "smartphone": ["Téléphones", "Autres"],
     "laptop computer": ["Informatique", "Ordinateurs portables"],
     "shirt": ["Vêtements", "Autres"],
-    "dress": ["Vêtements", "Autres"],
+    "dress": ["Vêtements", "Femme"],
     "shoes": ["Chaussures", "Autres"],
     "handbag": ["Sacs et accessoires", "Sacs à main"],
     "watch": ["Sacs et accessoires", "Montres"],
@@ -1481,27 +1481,32 @@ const classementHSK = {
 const [categorie, sousCategorie] =
     classementHSK[meilleurResultat.label] || ["Autres", "Divers"];
 
+// Remplir le nom
 document.getElementById("product-name").value = nomReconnu;
 
-const categorieChamp = document.getElementById("product-category");
-categorieChamp.value = categorie;
-categorieChamp.dispatchEvent(new Event("change"));
+// Remplir la catégorie
+categorieHSK.value = categorie;
+remplirSousCategoriesHSK();
 
-document.getElementById("product-subcategory").value = sousCategorie;
+// Remplir la sous-catégorie
+sousCategorieHSK.value = sousCategorie;
 
+// Remplir la description
 document.getElementById("product-description").value =
-    "Produit de la catégorie " + categorie + " : " + nomReconnu + ".";
-
+    nomReconnu + " - Disponible chez HSK MULTISERVICES.";
+// Afficher le résultat
 resultatPhotoHSK.textContent =
-    "Produit proposé : " + nomReconnu +
-    ". Vérifie les informations avant d’enregistrer.";
-        console.error("Erreur HSK Visual Search :", erreur);
+    "✅ Produit proposé : " + nomReconnu +
+    " (" + (meilleurResultat.score * 100).toFixed(1) +
+    "% de confiance). Vérifie les informations.";
 
-        resultatPhotoHSK.textContent =
-            "❌ Impossible d'analyser cette photo.";
-    }
+} catch (erreur) {
+    console.error("Erreur HSK Visual Search :", erreur);
+
+    resultatPhotoHSK.textContent =
+        "❌ Impossible d'analyser cette photo.";
+}
 });
-
 // ==========================================
 // HSK - SOUS-CATÉGORIES AUTOMATIQUES
 // ==========================================
