@@ -892,10 +892,10 @@ if (formulaireProduit) {
         const message = document.getElementById("product-message");
         const sousCategorie = document.getElementById("product-subcategory").value;
 
-        if (!nom || !categorie || !sousCategorie || !Number.isFinite(prix) || prix < 0) {
-            if (message) message.textContent = "Veuillez remplir correctement les champs obligatoires.";
-            return;
-        }
+       if (!nom || !categorie || !Number.isFinite(prix) || prix < 0) {
+    if (message) message.textContent = "Veuillez remplir correctement les champs obligatoires.";
+    return;
+}
 
        try {
     await addDoc(collection(db, "produits"), {
