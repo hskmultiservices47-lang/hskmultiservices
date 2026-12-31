@@ -1461,20 +1461,40 @@ const nomReconnu =
     nomsProduits[meilleurResultat.label] ||
     meilleurResultat.label;
 
-// Remplir automatiquement le formulaire
+const classementHSK = {
+    "smartphone": ["Téléphones", "Autres"],
+    "laptop computer": ["Informatique", "Ordinateurs portables"],
+    "shirt": ["Vêtements", "Autres"],
+    "dress": ["Vêtements", "Autres"],
+    "shoes": ["Chaussures", "Autres"],
+    "handbag": ["Sacs et accessoires", "Sacs à main"],
+    "watch": ["Sacs et accessoires", "Montres"],
+    "headphones": ["Électronique", "Casques audio"],
+    "perfume bottle": ["Beauté", "Parfums"],
+    "book": ["Livres et fournitures", "Autres"],
+    "Chinese language textbook": ["Livres et fournitures", "Autres"],
+    "school textbook": ["Livres et fournitures", "Autres"],
+    "notebook": ["Livres et fournitures", "Cahiers"],
+    "other consumer product": ["Autres", "Divers"]
+};
+
+const [categorie, sousCategorie] =
+    classementHSK[meilleurResultat.label] || ["Autres", "Divers"];
+
 document.getElementById("product-name").value = nomReconnu;
 
-document.getElementById("product-category").value = nomReconnu;
-document.getElementById("product-category")
-    .dispatchEvent(new Event("change"));
+const categorieChamp = document.getElementById("product-category");
+categorieChamp.value = categorie;
+categorieChamp.dispatchEvent(new Event("change"));
 
-// Afficher le résultat
+document.getElementById("product-subcategory").value = sousCategorie;
+
+document.getElementById("product-description").value =
+    "Produit de la catégorie " + categorie + " : " + nomReconnu + ".";
+
 resultatPhotoHSK.textContent =
-    "✅ Nom proposé : " + nomReconnu +
-    " (" +
-    (meilleurResultat.score * 100).toFixed(1) +
-    "% de confiance). Vérifie le résultat.";
-            } catch (erreur) {
+    "Produit proposé : " + nomReconnu +
+    ". Vérifie les informations avant d’enregistrer.";
         console.error("Erreur HSK Visual Search :", erreur);
 
         resultatPhotoHSK.textContent =
