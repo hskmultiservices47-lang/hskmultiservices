@@ -1402,9 +1402,36 @@ let hskModeleImage = null;
 champPhotoHSK?.addEventListener("change", async () => {
     const fichier = champPhotoHSK.files[0];
 
-    if (!fichier) return;
+   if (!fichier) return;
 
-    try {
+// Aperçu de la photo sélectionnée
+let apercu = document.getElementById("hsk-photo-preview");
+
+if (!apercu) {
+    apercu = document.createElement("img");
+    apercu.id = "hsk-photo-preview";
+    apercu.style.maxWidth = "200px";
+    apercu.style.borderRadius = "12px";
+    apercu.style.margin = "10px auto";
+    apercu.style.display = "block";
+
+ if (resultatPhotoHSK) {
+    resultatPhotoHSK.insertAdjacentElement("afterend", apercu);
+} else {
+    champPhotoHSK.insertAdjacentElement("afterend", apercu);
+}
+
+} // Fermeture de if (!apercu)
+
+if (apercu.dataset.url) {
+    URL.revokeObjectURL(apercu.dataset.url);
+}
+
+const urlApercu = URL.createObjectURL(fichier);
+apercu.dataset.url = urlApercu;
+apercu.src = urlApercu;
+
+try {
         resultatPhotoHSK.textContent =
             "⏳ Chargement du moteur de reconnaissance...";
 
