@@ -898,6 +898,9 @@ if (formulaireProduit) {
 }
 
        try {
+           console.log("Photo sélectionnée :", photoProduitHSK);
+console.log("Lien photo :", image);
+console.log("Photo qui sera enregistrée :", image || photoProduitHSK || "");
     await addDoc(collection(db, "produits"), {
         codeBarres,
         nom,
