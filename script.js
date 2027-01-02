@@ -18,12 +18,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged,
-    setPersistence,
-    browserSessionPersistence
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  setPersistence,
+  browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // Configuration de ton projet Firebase
@@ -53,6 +54,68 @@ let favoris = JSON.parse(
 );
 
 let modeFavoris = false;
+// ==========================================
+// INSCRIPTION DES VENDEURS HSK
+// ==========================================
+
+const formulaireVendeur = document.getElementById("formulaire-vendeur");
+
+if (formulaireVendeur) {
+    formulaireVendeur.addEventListener("submit", async evenement => {
+        evenement.preventDefault();
+
+        const nom = document.getElementById("vendeur-nom").value.trim();
+        const boutique = document.getElementById("vendeur-boutique").value.trim();
+        const email = document.getElementById("vendeur-email").value.trim();
+        const whatsapp = document.getElementById("vendeur-whatsapp").value.trim();
+        const ville = document.getElementById("vendeur-ville").value.trim();
+        const categorie = document.getElementById("vendeur-categorie").value;
+        const motDePasse = document.getElementById("vendeur-mot-de-passe").value;
+
+        const message = document.getElementById("message-vendeur");
+
+        if (motDePasse.length < 8) {
+            message.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+            return;
+        }
+
+        try {
+            message.textContent = "Inscription en cours...";
+
+            const resultat = await createUserWithEmailAndPassword(
+                auth,
+                email,
+                motDePasse
+            );
+
+            await addDoc(collection(db, "vendeurs"), {
+                uid: resultat.user.uid,
+                nom,
+                boutique,
+                email,
+                whatsapp,
+                ville,
+                categorie,
+                statut: "en_attente",
+                dateCreation: new Date()
+            });
+
+            message.textContent =
+    "Votre demande a été envoyée. Elle attend la validation de l'administrateur.";
+
+await signOut(auth);
+
+formulaireVendeur.reset();
+        } catch (erreur) {
+            console.error("Erreur inscription vendeur :", erreur);
+
+            message.textContent =
+                erreur.code === "auth/email-already-in-use"
+                    ? "Cette adresse e-mail est déjà utilisée."
+                    : "Une erreur est survenue. Vérifiez les informations et réessayez.";
+        }
+    });
+}
 // ==========================================
 // 2. GESTION DES FAVORIS
 // ==========================================
