@@ -904,7 +904,7 @@ if (formulaireProduit) {
         prix,
         categorie,
         sousCategorie,
-                image: image || "",
+              image: image || photoProduitHSK || "",
                 description: description || "",
                 dateCreation: new Date()
             });
@@ -914,6 +914,7 @@ if (formulaireProduit) {
             }
 
             formulaireProduit.reset();
+           photoProduitHSK = null;
 
             await afficherProduits();
             await afficherProduitsAdmin();
@@ -1386,7 +1387,33 @@ document.getElementById("scan-barcode")
   });
 
 // HSK VISUAL SEARCH - Reconnaissance photo
+let photoProduitHSK = null;
 
+async function convertirPhotoHSK(fichier) {
+    const bitmap = await createImageBitmap(fichier);
+
+    const canvas = document.createElement("canvas");
+    const tailleMax = 800;
+
+    const ratio = Math.min(
+        1,
+        tailleMax / Math.max(bitmap.width, bitmap.height)
+    );
+
+    canvas.width = Math.round(bitmap.width * ratio);
+    canvas.height = Math.round(bitmap.height * ratio);
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+    bitmap.close();
+
+    return canvas.toDataURL("image/jpeg", 0.7);
+}
 const champPhotoHSK = document.getElementById("hsk-photo-search");
 const resultatPhotoHSK = document.getElementById("hsk-photo-result");
 
@@ -1403,6 +1430,15 @@ champPhotoHSK?.addEventListener("change", async () => {
     const fichier = champPhotoHSK.files[0];
 
    if (!fichier) return;
+    photoProduitHSK = null;
+
+try {
+    photoProduitHSK = await convertirPhotoHSK(fichier);
+} catch (erreur) {
+    console.error("Erreur photo :", erreur);
+    resultatPhotoHSK.textContent = "❌ Impossible de lire la photo.";
+    return;
+}
 
 // Aperçu de la photo sélectionnée
 let apercu = document.getElementById("hsk-photo-preview");
