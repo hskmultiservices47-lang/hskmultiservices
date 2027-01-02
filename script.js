@@ -887,6 +887,9 @@ if (formulaireProduit) {
         const prix = Number(formulaireProduit.querySelector('[name="prix"]')?.value);
         const categorie = formulaireProduit.querySelector('[name="categorie"]')?.value.trim();
         const image = formulaireProduit.querySelector('[name="image"]')?.value.trim();
+        console.log("Photo sélectionnée :", photoProduitHSK);
+console.log("Lien photo :", image);
+console.log("Photo enregistrée :", image || photoProduitHSK || "");
         const description = formulaireProduit.querySelector('[name="description"]')?.value.trim();
 
         const message = document.getElementById("product-message");
