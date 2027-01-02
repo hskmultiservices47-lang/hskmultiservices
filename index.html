@@ -24,6 +24,12 @@
    data-fr="Boutique"
    data-en="Shop"
    data-zh="商店">Boutique</a>
+    <a href="#espace-vendeur"
+   data-fr="Devenir vendeur"
+   data-en="Become a seller"
+   data-zh="成为卖家">
+   Devenir vendeur
+</a>
 
     <select id="language" aria-label="Choose language">
       <option value="fr">🇫🇷 Français</option>
@@ -234,6 +240,68 @@
   Envoyer une proposition par e-mail
 </span>
 </a>
+
+</section>
+ 
+<!-- ESPACE VENDEUR -->
+<section class="light" id="espace-vendeur">
+
+  <h2 class="section-title"
+      data-fr="Devenir vendeur chez HSK MULTISERVICES"
+      data-en="Become a seller at HSK MULTISERVICES"
+      data-zh="加入 HSK MULTISERVICES 成为卖家">
+    Devenir vendeur chez HSK MULTISERVICES
+  </h2>
+
+  <p class="intro">
+    Inscrivez-vous pour proposer vos produits sur HSK MULTISERVICES.
+    Chaque inscription sera vérifiée par l'administrateur.
+  </p>
+
+  <form id="formulaire-vendeur">
+
+    <label for="vendeur-nom">Nom complet</label>
+    <input type="text" id="vendeur-nom"
+           name="nom" placeholder="Votre nom complet" required>
+
+    <label for="vendeur-boutique">Nom de votre boutique</label>
+    <input type="text" id="vendeur-boutique"
+           name="boutique" placeholder="Nom de votre boutique" required>
+
+    <label for="vendeur-email">Adresse e-mail</label>
+    <input type="email" id="vendeur-email"
+           name="email" placeholder="Votre adresse e-mail" required>
+
+    <label for="vendeur-whatsapp">Numéro WhatsApp</label>
+    <input type="tel" id="vendeur-whatsapp"
+           name="whatsapp" placeholder="+224..." required>
+
+    <label for="vendeur-ville">Ville</label>
+    <input type="text" id="vendeur-ville"
+           name="ville" placeholder="Votre ville" required>
+
+    <label for="vendeur-categorie">Catégorie de produits</label>
+    <select id="vendeur-categorie" name="categorie" required>
+      <option value="">Choisir une catégorie</option>
+      <option value="Électronique">Électronique</option>
+      <option value="Vêtements">Vêtements</option>
+      <option value="Chaussures">Chaussures</option>
+      <option value="Accessoires">Accessoires</option>
+      <option value="Autres">Autres</option>
+    </select>
+
+    <label for="vendeur-mot-de-passe">Mot de passe</label>
+    <input type="password" id="vendeur-mot-de-passe"
+           name="motDePasse" minlength="8"
+           placeholder="Minimum 8 caractères" required>
+
+    <button type="submit" class="btn">
+      Envoyer ma demande d'inscription
+    </button>
+
+    <p id="message-vendeur"></p>
+
+  </form>
 
 </section>
 
